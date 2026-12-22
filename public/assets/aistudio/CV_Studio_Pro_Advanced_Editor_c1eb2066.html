@@ -1,0 +1,2187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV Studio Pro Ultimate (EN &amp; BN)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <style>
+    :root {
+      --ui-bg: #F4F4F5;
+      --ui-panel: #FFFFFF;
+      --ui-text: #111827;
+      --ui-muted: #6B7280;
+      --ui-accent: #111827;
+      --ui-border: #E5E7EB;
+      --ui-font: 'Inter', 'Hind Siliguri', sans-serif;
+
+      --primary: #0B1F3A;
+      --primary-deep: #071529;
+      --accent: #1D4ED8;
+      --cyan: #06B6D4;
+      --cyan-light: #22D3EE;
+      --soft: #EFF6FF;
+      --bg-page: #CBD5E1;
+      --white: #FFFFFF;
+      --text-dark: #0F172A;
+      --text-muted: #475569;
+      --border-light: #E2E8F0;
+      --scale: 1;
+      --line-h: 1.5;
+      --sec-gap: 14px;
+      --cv-font: 'Inter', 'Hind Siliguri', sans-serif;
+      --cv-head-font: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
+      --photo-filter: none;
+    }
+
+    body.ui-light { --ui-bg: #F1F5F9; --ui-panel: #FFFFFF; --ui-text: #0F172A; --ui-muted: #475569; --ui-border: #CBD5E1; }
+    body.ui-indigo { --ui-bg: #1E1B4B; --ui-panel: #312E81; --ui-text: #EEF2FF; --ui-muted: #C7D2FE; --ui-border: #4338CA; }
+    body.ui-charcoal { --ui-bg: #18181B; --ui-panel: #27272A; --ui-text: #FAFAFA; --ui-muted: #A1A1AA; --ui-border: #3F3F46; }
+
+    body.theme-slate { --primary: #1E293B; --primary-deep: #0F172A; --accent: #2563EB; --cyan: #0284C7; --cyan-light: #38BDF8; --soft: #F1F5F9; }
+    body.theme-emerald { --primary: #064E3B; --primary-deep: #022C22; --accent: #059669; --cyan: #0D9488; --cyan-light: #2DD4BF; --soft: #ECFDF5; }
+    body.theme-maroon { --primary: #4C0519; --primary-deep: #2A020D; --accent: #BE123C; --cyan: #D97706; --cyan-light: #FBBF24; --soft: #FFF1F2; }
+    body.theme-indigo { --primary: #312E81; --primary-deep: #1E1B4B; --accent: #6366F1; --cyan: #EC4899; --cyan-light: #F472B6; --soft: #EEF2FF; }
+    body.theme-charcoal { --primary: #18181B; --primary-deep: #09090B; --accent: #3F3F46; --cyan: #0EA5E9; --cyan-light: #38BDF8; --soft: #F4F4F5; }
+    body.theme-teal { --primary: #134E4A; --primary-deep: #042F2E; --accent: #0F766E; --cyan: #F97316; --cyan-light: #FB923C; --soft: #F0FDFA; }
+    body.theme-royal { --primary: #1E3A8A; --primary-deep: #172554; --accent: #0284C7; --cyan: #06B6D4; --cyan-light: #22D3EE; --soft: #EFF6FF; }
+    body.theme-gold { --primary: #451A03; --primary-deep: #270E02; --accent: #B45309; --cyan: #D97706; --cyan-light: #FBBF24; --soft: #FFFBEB; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; overflow-x: hidden; }
+    body {
+      font-family: var(--ui-font);
+      background: var(--bg-page);
+      color: var(--text-dark);
+      line-height: 1.5;
+      padding-bottom: 60px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== DOCKABLE COMPACT STUDIO BAR ===== */
+    .studio-shell {
+      position: sticky; top: 0; left: 0; right: 0; width: 100%; z-index: 1000;
+      background: var(--ui-panel); color: var(--ui-text);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      border-bottom: 1px solid var(--ui-border);
+      transition: all 0.2s ease;
+    }
+    body.dock-bottom .studio-shell { position: fixed; top: auto; bottom: 0; border-bottom: none; border-top: 1px solid var(--ui-border); }
+    body.dock-bottom { padding-bottom: 180px; }
+    body.dock-left .studio-shell { position: fixed; top: 0; bottom: 0; left: 0; right: auto; width: 250px; overflow-y: auto; border-bottom: none; border-right: 1px solid var(--ui-border); }
+    body.dock-right .studio-shell { position: fixed; top: 0; bottom: 0; right: 0; left: auto; width: 250px; overflow-y: auto; border-bottom: none; border-left: 1px solid var(--ui-border); }
+    body.dock-left #cv-viewport { margin-left: 250px; }
+    body.dock-right #cv-viewport { margin-right: 250px; }
+
+    .studio-shell.ribbon-hidden .tab-nav,
+    .studio-shell.ribbon-hidden .tab-panels { display: none !important; }
+
+    .studio-top {
+      width: 100%; padding: 6px 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      border-bottom: 1px solid var(--ui-border);
+      flex-wrap: wrap;
+    }
+    .brand-title {
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 800; color: var(--ui-accent);
+      display: flex; align-items: center; gap: 6px; white-space: nowrap;
+    }
+    .doc-badge {
+      font-size: 10.5px; color: var(--ui-muted); background: #F3F4F6;
+      border: 1px solid var(--ui-border); padding: 2px 9px; border-radius: 999px; font-weight: 600;
+    }
+    .top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-left: auto; }
+    .corner-menu-btn {
+      width: 32px; height: 30px; border-radius: 999px; border: 1px solid var(--ui-border);
+      background: #FFFFFF; color: var(--ui-text); font-size: 15px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+
+    .tab-nav {
+      width: 100%; padding: 6px 10px 4px 10px;
+      display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 6px;
+      background: var(--ui-bg);
+      scrollbar-width: none;
+    }
+    .tab-nav::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      font-family: inherit; font-size: 11.5px; font-weight: 600; white-space: nowrap;
+      background: transparent; color: var(--ui-muted);
+      border: 1px solid transparent;
+      padding: 5px 12px; cursor: pointer; border-radius: 999px;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { background: #E5E7EB; color: var(--ui-text); }
+    .tab-btn.active { color: #FFFFFF; background: #111827; border-color: #111827; }
+
+    .tab-panels { width: 100%; padding: 8px 10px; background: var(--ui-panel); border-top: 1px solid var(--ui-border); }
+    .tab-panel { display: none; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .tab-panel.active { display: flex; }
+
+    .tb-group {
+      display: inline-flex; flex-wrap: wrap; align-items: center; gap: 5px;
+      background: #F4F4F5; padding: 4px 8px; border-radius: 12px;
+      border: 1px solid var(--ui-border);
+    }
+    .tb-label { font-size: 10.5px; color: var(--ui-muted); font-weight: 600; }
+    .tb-select, .tb-btn, .tb-input {
+      font-family: inherit; font-size: 11.2px; font-weight: 600;
+      border-radius: 999px; border: 1px solid var(--ui-border); padding: 5px 11px;
+    }
+    .tb-select, .tb-input { background: #FFFFFF; color: var(--ui-text); border: 1px solid var(--ui-border); }
+    .tb-btn { background: #FFFFFF; color: #111827; cursor: pointer; transition: 0.15s; display: inline-flex; align-items: center; gap: 4px; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
+    .tb-btn:hover:not(:disabled) { background: #F3F4F6; border-color: #D1D5DB; }
+    .tb-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .tb-btn.active { background: #111827; color: #FFFFFF; border-color: #111827; }
+    .tb-btn.primary { background: #111827; color: #FFFFFF; border-color: #111827; font-weight: 600; }
+    .tb-btn.primary:hover:not(:disabled) { background: #1F2937; }
+    .tb-btn.success { background: #111827; color: #FFFFFF; border-color: #111827; font-weight: 600; }
+    .tb-btn.warning { background: #FFFFFF; color: #111827; border-color: #D1D5DB; font-weight: 600; }
+    .tb-btn.danger { background: #FFFFFF; color: #DC2626; border-color: #FECACA; }
+    .tb-btn.danger:hover:not(:disabled) { background: #FEF2F2; }
+
+    .fmt-chip {
+      font-family: inherit; font-size: 11px; font-weight: 600;
+      background: #FFFFFF; color: #374151; border: 1px solid var(--ui-border);
+      padding: 4px 11px; border-radius: 999px; cursor: pointer;
+    }
+    .fmt-chip:hover { background: #F3F4F6; }
+    .fmt-chip.active { background: #111827; color: #FFFFFF; border-color: #111827; }
+    .color-dot { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px #D1D5DB; cursor: pointer; display: inline-block; }
+
+    .freehand-bar {
+      display: none; align-items: center; gap: 5px; flex-wrap: wrap;
+      background: #FFFFFF; border: 1px solid var(--ui-border);
+      padding: 3px 8px; border-radius: 999px; font-size: 11px; color: var(--ui-text);
+    }
+    body.freehand-active .freehand-bar { display: inline-flex; }
+
+    /* ===== DRAWER & MODALS ===== */
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 2000;
+      display: none; justify-content: flex-end;
+    }
+    .drawer-backdrop.open { display: flex; }
+    .drawer-panel {
+      width: min(310px, 88vw); height: 100%; background: var(--ui-panel); color: var(--ui-text);
+      border-left: 2px solid var(--ui-accent); padding: 14px; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .drawer-item {
+      width: 100%; text-align: left; background: var(--ui-bg); color: var(--ui-text);
+      border: 1px solid var(--ui-border); border-radius: 8px; padding: 9px 11px;
+      font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
+      display: flex; align-items: center; gap: 9px;
+    }
+    .drawer-item:hover { border-color: var(--ui-accent); }
+    .drawer-icon { width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center; color: var(--ui-accent); flex-shrink: 0; }
+    .drawer-section-title {
+      font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px;
+      color: var(--ui-muted); margin-top: 6px; padding-bottom: 3px; border-bottom: 1px solid var(--ui-border);
+    }
+    .mode-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 2500;
+      display: none; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--ui-panel); color: var(--ui-text); border: 2px solid var(--ui-accent);
+      border-radius: 12px; width: 100%; max-width: 520px; padding: 16px; max-height: 88vh; overflow-y: auto;
+    }
+    .modal-card.wide { max-width: 740px; }
+
+    .toast {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+      background: #111827; color: #FFFFFF; border: 1px solid #1F2937;
+      padding: 8px 18px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      z-index: 3000; display: none; box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+    }
+
+    /* ===== GHOST PLACEHOLDER ===== */
+    .ed { outline: none; transition: background 0.12s; border-radius: 2px; min-height: 1em; }
+    .ed:hover { background: rgba(6, 182, 212, 0.08); }
+    .ed:focus { background: rgba(6, 182, 212, 0.14); outline: 1.5px dashed var(--cyan); }
+    .ed:empty::before {
+      content: attr(data-placeholder);
+      color: rgba(100, 116, 139, 0.72);
+      font-style: italic;
+      font-weight: 400;
+      pointer-events: none;
+    }
+    .sidebar .ed:empty::before { color: rgba(203, 213, 225, 0.62); }
+    #cv-root:is(.fmt-minimal,.fmt-corporate,.fmt-classic,.fmt-ribbon,.fmt-swiss,.fmt-cards,.fmt-elegant,.fmt-timeline-pro,.fmt-compact,.fmt-govt) .sidebar .ed:empty::before {
+      color: rgba(100, 116, 139, 0.72);
+    }
+    .is-ghost { color: rgba(100, 116, 139, 0.75) !important; font-style: italic; font-weight: 400 !important; }
+    .sidebar .is-ghost { color: rgba(203, 213, 225, 0.65) !important; }
+    @media print {
+      .ed:empty::before { content: "" !important; }
+      .is-ghost { color: inherit !important; font-style: normal !important; }
+    }
+
+    /* ===== EDITABLE CONTROLS ===== */
+    .editable-item, .editable-section, .skill-pill { position: relative; }
+    .sec-controls { position: absolute; top: -8px; right: -4px; display: none; gap: 3px; z-index: 30; }
+    .editable-section:hover > .sec-controls { display: flex; }
+    .mini-ctrl {
+      width: 19px; height: 19px; border-radius: 4px; border: 1px solid #fff;
+      font-size: 11px; font-weight: 700; cursor: pointer; color: #fff;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .ctrl-move { background: #2563EB; }
+    .ctrl-del { background: #EF4444; }
+    .btn-del-item {
+      position: absolute; top: -6px; right: -6px; width: 18px; height: 18px; border-radius: 50%;
+      background: #EF4444; color: #fff; border: 1.5px solid #fff;
+      font-size: 12px; font-weight: 700; cursor: pointer; display: none; align-items: center; justify-content: center; z-index: 25;
+    }
+    .editable-item:hover > .btn-del-item { display: flex; }
+    .btn-del-pill { border: none; background: transparent; color: #EF4444; font-weight: 800; font-size: 12px; cursor: pointer; margin-left: 4px; display: none; }
+    .skill-pill:hover .btn-del-pill { display: inline; }
+    .add-row-btn {
+      margin-top: 6px; background: rgba(37,99,235,0.1); color: var(--accent);
+      border: 1px dashed var(--accent); font-family: inherit; font-size: 10.5px;
+      font-weight: 700; padding: 3px 9px; border-radius: 4px; cursor: pointer; display: inline-block;
+    }
+
+    /* ===== CV VIEWPORT & DEVICE MODES ===== */
+    #cv-viewport { padding: 20px 10px 30px; transform-origin: top center; transition: transform 0.15s; overflow-x: auto; }
+    body.mode-tab .page { width: 720px; }
+    body.mode-phone .page { width: 100%; max-width: 420px; grid-template-columns: 1fr !important; min-height: auto; }
+    body.mode-phone .sidebar::after { display: none; }
+
+    #cv-root { font-family: var(--cv-font); line-height: var(--line-h); }
+    .page {
+      width: 210mm; min-height: 297mm; margin: 0 auto 24px auto;
+      background: var(--white); display: grid; grid-template-columns: 71mm 139mm;
+      box-shadow: 0 15px 35px rgba(15,23,42,0.18); position: relative;
+    }
+    .freehand-layer { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 20; pointer-events: none; touch-action: none; }
+    body.freehand-active .freehand-layer { pointer-events: auto; cursor: crosshair; }
+
+    body.single-page #page-2 { display: none; }
+    body.hide-photo .photo-box { display: none !important; }
+
+    /* SIDEBAR */
+    .sidebar {
+      background: linear-gradient(180deg, var(--primary) 0%, var(--primary-deep) 100%);
+      color: var(--white); padding: 22px 18px; display: flex; flex-direction: column; gap: 15px; position: relative;
+    }
+    .sidebar::after {
+      content: ""; position: absolute; top: 0; right: 0; width: 3px; height: 100%;
+      background: linear-gradient(180deg, var(--cyan), var(--accent));
+    }
+    .sidebar .add-row-btn { background: rgba(34,211,238,0.12); color: var(--cyan-light); border-color: var(--cyan-light); }
+
+    .photo-box { display: flex; flex-direction: column; align-items: center; text-align: center; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.14); }
+    .photo-ring {
+      width: 120px; height: 120px; border-radius: 50%; padding: 4px;
+      background: linear-gradient(135deg, var(--cyan-light), var(--accent));
+      margin-bottom: 10px; cursor: pointer; box-shadow: 0 8px 18px rgba(0,0,0,0.3); overflow: hidden;
+    }
+    body.photo-rounded .photo-ring, body.photo-rounded .photo-ring img { border-radius: 14px; }
+    body.photo-square .photo-ring, body.photo-square .photo-ring img { border-radius: 2px; }
+    .photo-ring img { width: 100%; height: 100%; object-fit: cover; object-position: top center; border-radius: 50%; display: block; background: #1E293B; filter: var(--photo-filter); }
+
+    .cv-badge {
+      display: inline-block; background: rgba(34,211,238,0.16); color: var(--cyan-light);
+      border: 1px solid rgba(34,211,238,0.4); font-size: calc(10.5px * var(--scale));
+      font-weight: 700; letter-spacing: 0.8px; padding: 3px 12px; border-radius: 999px;
+    }
+    .side-section-title {
+      font-family: var(--cv-head-font); font-size: calc(12px * var(--scale)); font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.8px; color: var(--cyan-light);
+      margin-bottom: 8px; display: flex; align-items: center; gap: 8px;
+    }
+    .side-section-title::after { content: ""; flex: 1; height: 1px; background: rgba(255,255,255,0.18); }
+
+    .contact-list, .soft-list { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: calc(11px * var(--scale)); }
+    .contact-item { display: flex; align-items: flex-start; gap: 8px; color: #E2E8F0; word-break: break-word; }
+    .contact-item svg { width: 13px; height: 13px; flex-shrink: 0; margin-top: 3px; color: var(--cyan-light); }
+
+    .info-grid { display: flex; flex-direction: column; gap: 6px; font-size: calc(11px * var(--scale)); }
+    .info-row { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px dashed rgba(255,255,255,0.14); padding-bottom: 4px; }
+    .info-key { color: #94A3B8; font-weight: 500; }
+    .info-val { color: var(--white); font-weight: 600; text-align: right; }
+
+    .lang-item { margin-bottom: 8px; }
+    .lang-head { display: flex; justify-content: space-between; font-size: calc(11.2px * var(--scale)); font-weight: 600; margin-bottom: 4px; }
+    .lang-level { color: var(--cyan-light); font-size: calc(10.2px * var(--scale)); }
+    .progress-bar { width: 100%; height: 6px; background: rgba(255,255,255,0.14); border-radius: 999px; overflow: hidden; cursor: pointer; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--cyan-light)); border-radius: 999px; }
+
+    .soft-item { display: flex; align-items: center; gap: 8px; font-size: calc(11.2px * var(--scale)); color: #E2E8F0; }
+    .soft-dot { width: 6px; height: 6px; background: var(--cyan-light); border-radius: 50%; flex-shrink: 0; }
+
+    .qr-box { display: none; flex-direction: column; align-items: center; gap: 4px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.16); }
+    .qr-box.visible { display: flex; }
+    .qr-box img { width: 88px; height: 88px; background: #fff; padding: 4px; border-radius: 6px; }
+
+    /* MAIN */
+    .main { padding: 24px 26px; display: flex; flex-direction: column; gap: var(--sec-gap); background: var(--white); }
+    .hero-header { border-bottom: 2px solid var(--border-light); padding-bottom: 11px; position: relative; }
+    .hero-header::after { content: ""; position: absolute; bottom: -2px; left: 0; width: 75px; height: 2px; background: linear-gradient(90deg, var(--accent), var(--cyan)); }
+    .full-name { font-family: var(--cv-head-font); font-size: calc(27px * var(--scale)); font-weight: 800; color: var(--primary); line-height: 1.15; }
+    .tagline { font-size: calc(12px * var(--scale)); font-weight: 600; color: var(--cyan); margin-top: 4px; }
+
+    .section-title {
+      font-family: var(--cv-head-font); font-size: calc(13.2px * var(--scale)); font-weight: 700; color: var(--primary);
+      text-transform: uppercase; letter-spacing: 0.6px; display: flex; align-items: center; gap: 8px;
+      margin-bottom: 8px; padding-bottom: 4px; border-bottom: 1.5px solid var(--border-light);
+    }
+    .section-icon { width: 22px; height: 22px; border-radius: 6px; background: var(--soft); color: var(--accent); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .section-icon svg { width: 13px; height: 13px; }
+    .summary-text { font-size: calc(11.5px * var(--scale)); color: var(--text-muted); text-align: justify; }
+
+    .timeline { position: relative; padding-left: 18px; display: flex; flex-direction: column; gap: 11px; }
+    .timeline::before { content: ""; position: absolute; left: 5px; top: 5px; bottom: 5px; width: 2px; background: #CBD5E1; }
+    .timeline-item { position: relative; }
+    .timeline-item::before { content: ""; position: absolute; left: -17px; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: var(--white); border: 2.5px solid var(--accent); }
+    .tl-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .tl-title { font-family: var(--cv-head-font); font-size: calc(12.2px * var(--scale)); font-weight: 700; color: var(--primary); }
+    .tl-date { font-size: calc(10px * var(--scale)); font-weight: 600; color: var(--accent); background: var(--soft); padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+    .tl-subtitle { font-size: calc(11.2px * var(--scale)); font-weight: 600; color: #334155; margin-top: 2px; }
+    .tl-meta { font-size: calc(10.8px * var(--scale)); color: var(--text-muted); margin-top: 2px; }
+
+    .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .skill-card { background: #F8FAFC; border: 1px solid var(--border-light); border-left: 3px solid var(--accent); border-radius: 6px; padding: 8px 10px; }
+    .skill-cat-title { font-size: calc(11.2px * var(--scale)); font-weight: 700; color: var(--primary); margin-bottom: 5px; }
+    .pill-wrap { display: flex; flex-wrap: wrap; gap: 5px; }
+    .skill-pill { display: inline-flex; align-items: center; font-size: calc(10px * var(--scale)); font-weight: 500; color: #1E293B; background: var(--white); border: 1px solid #CBD5E1; padding: 2px 7px; border-radius: 4px; }
+
+    .project-list { display: flex; flex-direction: column; gap: 7px; }
+    .project-item { padding: 7px 10px; border-radius: 6px; background: #F8FAFC; border: 1px solid var(--border-light); }
+    .project-title { font-size: calc(11.5px * var(--scale)); font-weight: 700; color: var(--primary); }
+    .project-desc { font-size: calc(10.8px * var(--scale)); color: var(--text-muted); margin-top: 2px; }
+
+    .declaration-box { margin-top: auto; padding-top: 10px; border-top: 1.5px dashed #CBD5E1; }
+    .sig-row { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 14px; font-size: calc(11px * var(--scale)); gap: 10px; }
+    .sig-wrap { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+    .sig-img { max-height: 44px; max-width: 150px; object-fit: contain; display: none; }
+    .sig-img.visible { display: block; }
+    .sig-line { border-top: 1.5px solid var(--primary); padding-top: 4px; width: 155px; text-align: center; font-weight: 700; color: var(--primary); }
+
+    /* ===== LIGHT-SIDEBAR SHARED ===== */
+    #cv-root:is(.fmt-minimal,.fmt-corporate,.fmt-classic,.fmt-ribbon,.fmt-swiss,.fmt-cards,.fmt-elegant,.fmt-timeline-pro,.fmt-compact,.fmt-govt) .sidebar { background: #F8FAFC; color: var(--text-dark); }
+    #cv-root:is(.fmt-minimal,.fmt-corporate,.fmt-classic,.fmt-ribbon,.fmt-swiss,.fmt-cards,.fmt-elegant,.fmt-timeline-pro,.fmt-compact,.fmt-govt) .sidebar::after { display: none; }
+    #cv-root:is(.fmt-minimal,.fmt-corporate,.fmt-classic,.fmt-ribbon,.fmt-swiss,.fmt-cards,.fmt-elegant,.fmt-timeline-pro,.fmt-compact,.fmt-govt) .side-section-title { color: var(--primary); }
+    #cv-root:is(.fmt-minimal,.fmt-corporate,.fmt-classic,.fmt-ribbon,.fmt-swiss,.fmt-cards,.fmt-elegant,.fmt-timeline-pro,.fmt-compact,.fmt-govt) .side-section-title::after { background: #CBD5E1; }
+    #cv-root:is(.fmt-minimal,.fmt-corporate,.fmt-classic,.fmt-ribbon,.fmt-swiss,.fmt-cards,.fmt-elegant,.fmt-timeline-pro,.fmt-compact,.fmt-govt) :is(.contact-item,.soft-item,.info-val) { color: var(--text-dark); }
+    #cv-root:is(.fmt-minimal,.fmt-corporate,.fmt-classic,.fmt-ribbon,.fmt-swiss,.fmt-cards,.fmt-elegant,.fmt-timeline-pro,.fmt-compact,.fmt-govt) .info-key { color: var(--text-muted); }
+    #cv-root:is(.fmt-minimal,.fmt-corporate,.fmt-classic,.fmt-ribbon,.fmt-swiss,.fmt-cards,.fmt-elegant,.fmt-timeline-pro,.fmt-compact,.fmt-govt) .info-row { border-bottom-color: #CBD5E1; }
+    #cv-root:is(.fmt-minimal,.fmt-corporate,.fmt-classic,.fmt-ribbon,.fmt-swiss,.fmt-cards,.fmt-elegant,.fmt-timeline-pro,.fmt-compact,.fmt-govt) .contact-item svg { color: var(--accent); }
+    #cv-root:is(.fmt-minimal,.fmt-corporate,.fmt-classic,.fmt-ribbon,.fmt-swiss,.fmt-cards,.fmt-elegant,.fmt-timeline-pro,.fmt-compact,.fmt-govt) .lang-level { color: var(--accent); }
+    #cv-root:is(.fmt-minimal,.fmt-corporate,.fmt-classic,.fmt-ribbon,.fmt-swiss,.fmt-cards,.fmt-elegant,.fmt-timeline-pro,.fmt-compact,.fmt-govt) .progress-bar { background: #CBD5E1; }
+    #cv-root:is(.fmt-minimal,.fmt-corporate,.fmt-classic,.fmt-ribbon,.fmt-swiss,.fmt-cards,.fmt-elegant,.fmt-timeline-pro,.fmt-compact,.fmt-govt) .soft-dot { background: var(--accent); }
+    #cv-root:is(.fmt-minimal,.fmt-corporate,.fmt-classic,.fmt-ribbon,.fmt-swiss,.fmt-cards,.fmt-elegant,.fmt-timeline-pro,.fmt-compact,.fmt-govt) .cv-badge { background: var(--primary); color: #fff; border-color: var(--primary); }
+    #cv-root:is(.fmt-minimal,.fmt-corporate,.fmt-classic,.fmt-ribbon,.fmt-swiss,.fmt-cards,.fmt-elegant,.fmt-timeline-pro,.fmt-compact,.fmt-govt) .photo-box { border-bottom-color: #CBD5E1; }
+
+    /* ===== FORMATS ===== */
+    #cv-root.fmt-minimal .page { grid-template-columns: 139mm 71mm; }
+    #cv-root.fmt-minimal .sidebar { grid-column: 2; grid-row: 1; background: var(--soft); border-left: 3px solid var(--accent); }
+    #cv-root.fmt-minimal .main { grid-column: 1; grid-row: 1; }
+    #cv-root.fmt-corporate .hero-header { background: linear-gradient(135deg, var(--primary), var(--accent)); padding: 15px 18px; border-radius: 8px; border: none; }
+    #cv-root.fmt-corporate .full-name { color: #fff; } #cv-root.fmt-corporate .tagline { color: var(--cyan-light); }
+    #cv-root.fmt-classic .page { display: block; padding: 14mm 18mm; }
+    #cv-root.fmt-classic .sidebar { border: 1.5px solid #CBD5E1; border-radius: 8px; padding: 14px 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px; margin-bottom: 14px; }
+    #cv-root.fmt-classic .photo-box { grid-column: 1 / -1; flex-direction: row; text-align: left; gap: 16px; }
+    #cv-root.fmt-classic .photo-ring { width: 88px; height: 88px; margin-bottom: 0; }
+    #cv-root.fmt-classic .main { padding: 0; }
+    #cv-root.fmt-topband .page { display: block; }
+    #cv-root.fmt-topband .sidebar { display: grid; grid-template-columns: auto 1fr 1fr; gap: 14px 18px; padding: 18px 22px; }
+    #cv-root.fmt-topband .sidebar::after { display: none; }
+    #cv-root.fmt-topband .photo-box { border: none; padding: 0; }
+    #cv-root.fmt-topband .photo-ring { width: 94px; height: 94px; }
+    #cv-root.fmt-ribbon .sidebar { background: #fff; border-left: 10px solid var(--primary); border-right: 1px solid var(--border-light); }
+    #cv-root.fmt-ribbon .section-title { background: var(--soft); padding: 5px 10px; border-left: 4px solid var(--accent); border-bottom: none; border-radius: 4px; }
+    #cv-root.fmt-swiss .page { display: block; padding: 15mm 18mm; }
+    #cv-root.fmt-swiss .sidebar { background: #fff; border-top: 4px solid var(--primary); border-bottom: 1.5px solid #0F172A; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 12px 0; margin-bottom: 14px; }
+    #cv-root.fmt-swiss .photo-box { grid-column: 1 / -1; flex-direction: row; text-align: left; gap: 12px; }
+    #cv-root.fmt-swiss .main { padding: 0; }
+    #cv-root.fmt-cards .page { background: #F1F5F9; padding: 10mm; gap: 10px; grid-template-columns: 66mm 1fr; }
+    #cv-root.fmt-cards .sidebar, #cv-root.fmt-cards .hero-header, #cv-root.fmt-cards .main > section { background: #fff; border-radius: 12px; border: 1px solid #E2E8F0; padding: 13px 15px; }
+    #cv-root.fmt-cards .main { background: transparent; padding: 0; gap: 10px; }
+    #cv-root.fmt-elegant .page { display: block; padding: 15mm 18mm; border: 1px solid var(--primary); }
+    #cv-root.fmt-elegant .full-name, #cv-root.fmt-elegant .section-title { font-family: Georgia, 'Noto Serif Bengali', serif; }
+    #cv-root.fmt-elegant .main { padding: 0; }
+    #cv-root.fmt-timeline-pro .hero-header { background: #0F172A; padding: 16px 20px; border-radius: 8px; border-left: 5px solid var(--cyan-light); }
+    #cv-root.fmt-timeline-pro .full-name { color: #fff; } #cv-root.fmt-timeline-pro .tagline { color: var(--cyan-light); }
+    #cv-root.fmt-compact .page { display: block; padding: 13mm 16mm; }
+    #cv-root.fmt-compact .sidebar { background: #fff; border-bottom: 2px solid #0F172A; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 0 0 10px 0; margin-bottom: 12px; }
+    #cv-root.fmt-compact .photo-box { display: none; } #cv-root.fmt-compact .main { padding: 0; }
+    #cv-root.fmt-grad-side .sidebar { background: linear-gradient(155deg, var(--primary) 0%, var(--accent) 60%, var(--cyan) 100%); }
+    #cv-root.fmt-two-tone .page { border-top: 12px solid var(--primary); }
+    #cv-root.fmt-govt .page { display: block; padding: 14mm 16mm; }
+    #cv-root.fmt-govt .sidebar { background: #fff; border: 1.5px solid #475569; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px 14px; margin-bottom: 12px; }
+    #cv-root.fmt-govt .photo-box { grid-column: 1 / -1; flex-direction: row-reverse; justify-content: space-between; }
+    #cv-root.fmt-govt .photo-ring { border-radius: 4px; width: 92px; height: 108px; }
+    #cv-root.fmt-govt .photo-ring img { border-radius: 2px; }
+    #cv-root.fmt-govt .main { padding: 0; }
+    #cv-root.fmt-govt .section-title { background: #E2E8F0; padding: 4px 10px; border: 1px solid #94A3B8; color: #0F172A; }
+
+    /* ===== 10 NEW PRO TEMPLATES (FROM ZIP COLLECTION) ===== */
+    #cv-root.fmt-z01-blue .sidebar { background: linear-gradient(180deg, #1E3A8A, #1D4ED8); }
+    #cv-root.fmt-z01-blue .hero-header { border-bottom: 3px solid #2563EB; }
+    #cv-root.fmt-z02-classic .page { display: block; padding: 15mm 18mm; }
+    #cv-root.fmt-z02-classic .sidebar { background: #F8FAFC; color: #0F172A; border-bottom: 2px solid #0F172A; display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; padding: 12px; }
+    #cv-root.fmt-z02-classic .sidebar::after { display: none; }
+    #cv-root.fmt-z02-classic .photo-box { grid-column: 1 / -1; flex-direction: row; gap: 14px; text-align: left; border: none; }
+    #cv-root.fmt-z02-classic .main { padding: 12px 0 0 0; }
+    #cv-root.fmt-z03-minimal .page { display: block; padding: 16mm 20mm; }
+    #cv-root.fmt-z03-minimal .sidebar { background: #fff; color: #0F172A; border: none; border-bottom: 1px solid #E2E8F0; display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; padding: 0 0 10px 0; }
+    #cv-root.fmt-z03-minimal .sidebar::after, #cv-root.fmt-z03-minimal .photo-box { display: none; }
+    #cv-root.fmt-z03-minimal .main { padding: 12px 0 0 0; }
+    #cv-root.fmt-z04-navy .sidebar { background: #0B1F3A; }
+    #cv-root.fmt-z04-navy .hero-header { background: #0B1F3A; color: #fff; padding: 16px; border-radius: 6px; }
+    #cv-root.fmt-z04-navy .full-name { color: #fff; }
+    #cv-root.fmt-z04-navy .tagline { color: #38BDF8; }
+    #cv-root.fmt-z05-creative .sidebar { background: linear-gradient(160deg, #4C1D95, #BE185D); }
+    #cv-root.fmt-z06-serif .page { display: block; padding: 15mm 18mm; border: 2px double #334155; }
+    #cv-root.fmt-z06-serif .full-name, #cv-root.fmt-z06-serif .section-title { font-family: Georgia, 'Noto Serif Bengali', serif; }
+    #cv-root.fmt-z06-serif .main { padding: 0; }
+    #cv-root.fmt-z07-ats .page { display: block; padding: 13mm 16mm; }
+    #cv-root.fmt-z07-ats .sidebar { background: #fff; color: #000; border-bottom: 1.5px solid #000; padding: 0 0 8px 0; display: grid; grid-template-columns: repeat(3,1fr); gap: 6px; }
+    #cv-root.fmt-z07-ats .sidebar::after, #cv-root.fmt-z07-ats .photo-box, #cv-root.fmt-z07-ats .section-icon { display: none; }
+    #cv-root.fmt-z07-ats .main { padding: 8px 0 0 0; }
+    #cv-root.fmt-z08-student .sidebar { background: linear-gradient(180deg, #065F46, #047857); }
+    #cv-root.fmt-z09-teal .sidebar { background: linear-gradient(180deg, #115E59, #0F766E); }
+    #cv-root.fmt-z10-compact .page { grid-template-columns: 62mm 1fr; }
+    #cv-root.fmt-z10-compact .sidebar { padding: 14px 12px; gap: 10px; }
+    #cv-root.fmt-z10-compact .main { padding: 14px 18px; gap: 8px; }
+
+    /* Watermark Overlay */
+    .cv-watermark {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      font-size: 52px; font-weight: 800; color: rgba(15, 23, 42, 0.06);
+      transform: rotate(-32deg); pointer-events: none; z-index: 5; letter-spacing: 6px; text-transform: uppercase;
+    }
+    body.page-letter .page { width: 215.9mm; min-height: 279.4mm; }
+    .page-size-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; margin-bottom: 12px; }
+    .size-card { background: var(--ui-bg); color: var(--ui-text); border: 1.5px solid var(--ui-border); border-radius: 8px; padding: 10px 8px; text-align: center; cursor: pointer; font-size: 11.5px; font-weight: 700; transition: 0.15s; }
+    .size-card:hover { border-color: var(--ui-accent); background: rgba(34, 211, 238, 0.1); }
+    .size-card small { display: block; font-size: 10px; color: var(--ui-muted); font-weight: 500; margin-top: 2px; }
+
+    .fx-item{position:absolute;z-index:15;touch-action:none;cursor:move;user-select:none;-webkit-user-select:none;overflow:hidden}
+    .fx-item img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;-webkit-user-drag:none}
+    .fx-item.sel{outline:1.5px dashed #2563EB}
+    .fx-h,.fx-x{display:none;position:absolute;width:22px;height:22px;border-radius:50%;font-size:12px;font-weight:700;align-items:center;justify-content:center;color:#fff;border:1.5px solid #fff;cursor:pointer}
+    .fx-item.sel .fx-h,.fx-item.sel .fx-x{display:flex}
+    .fx-h{right:-11px;bottom:-11px;background:#2563EB;cursor:nwse-resize}
+    .fx-x{right:-11px;top:-11px;background:#EF4444}
+    @page { size: A4 portrait; margin: 8mm; }
+    @media print {
+      html,body { background:#fff !important; padding:0 !important; margin:0 !important; width:auto !important; }
+      .no-print { display:none !important; }
+      .fx-item.sel { outline:none !important; }
+      #cv-viewport { padding:0 !important; margin:0 !important; transform:none !important; overflow:visible !important; }
+      #cv-root { width:100% !important; margin:0 !important; }
+      #cv-root .page { box-sizing:border-box !important; margin:0 auto 0 !important; width:194mm !important; min-height:281mm !important; height:281mm !important; max-height:281mm !important; box-shadow:none !important; page-break-after:always !important; break-after:page !important; overflow:hidden !important; grid-template-columns:65.6mm 128.4mm !important; }
+      #cv-root .page:last-child { page-break-after:auto !important; break-after:auto !important; }
+      #cv-root .page.single-combined { width:194mm !important; height:281mm !important; min-height:281mm !important; max-height:281mm !important; grid-template-columns:65.6mm 128.4mm !important; }
+      #cv-root .page.single-combined>.sidebar { width:65.6mm !important; }
+      #cv-root .page.single-combined>.main { width:128.4mm !important; }
+      * { -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
+    }
+
+/* ===== MULTI-PAGE CANVAS + FREE POSITIONING UPGRADE ===== */
+#cv-root .page { overflow: hidden; }
+body.single-page #cv-root .page:not(:first-child) { display:none !important; }
+.page .canvas-hint { position:absolute; right:8px; bottom:6px; font-size:8px; color:#94a3b8; pointer-events:none; }
+.layout-handle { position:absolute; left:0; top:-21px; z-index:60; display:none; gap:3px; align-items:center; }
+.editable-section.layout-selected > .layout-handle { display:flex; }
+.layout-handle button { border:0; border-radius:4px; padding:3px 6px; color:#fff; background:#2563eb; font-size:10px; cursor:grab; }
+.layout-handle .layout-resize { background:#0f766e; cursor:nwse-resize; }
+.editable-section.layout-selected { outline:1px dashed #3b82f6; outline-offset:3px; }
+#pageManager { display:flex; gap:5px; align-items:center; flex-wrap:wrap; }
+#pageManager .tb-label { font-weight:800; }
+@media print {
+  .layout-handle,.layout-selected { outline:none !important; }
+  .canvas-hint { display:none !important; }
+}
+
+
+/* Word-like objects and true one-page merged layout */
+.cv-shape{border:2px solid #2563eb;background:rgba(219,234,254,.45);color:#0f172a;min-width:60px;min-height:40px;}
+.cv-shape.circle{border-radius:50%;}
+.cv-shape.triangle{clip-path:polygon(50% 0,100% 100%,0 100%);background:#bfdbfe;border:0;padding-top:25px;}
+.cv-shape.line{height:4px!important;min-height:4px!important;padding:0!important;background:#2563eb;border:0;transform:rotate(-12deg);}
+.cv-shape.star{clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 95%,50% 72%,21% 95%,32% 57%,2% 35%,39% 35%);background:#fde68a;border:0;}.cv-shape.diamond{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:#c4b5fd;border:0}.cv-shape.hexagon{clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);background:#a7f3d0;border:0}.cv-shape.arrow{clip-path:polygon(0 25%,65% 25%,65% 0,100% 50%,65% 100%,65% 75%,0 75%);background:#bfdbfe;border:0}.cv-shape.rounded{border-radius:16px;}
+.cv-chart{box-sizing:border-box;}.cv-object-resize{display:none;position:absolute;right:-3px;bottom:-3px;width:19px;height:19px;border-radius:50%;background:#2563eb;color:#fff;border:2px solid #fff;font-size:12px;line-height:15px;text-align:center;cursor:nwse-resize;z-index:30}.cv-object-selected{outline:1.5px dashed #2563eb!important}.cv-object-selected>.cv-object-resize{display:block}.cv-shape-text{display:block;width:100%;height:100%;outline:none;cursor:text;}
+#cv-root .page.single-combined{display:grid!important;grid-template-columns:71mm 139mm;align-items:start;}
+#cv-root .page.single-combined .sidebar,#cv-root .page.single-combined .main{min-height:0;height:auto;}
+#cv-root .page.single-combined .editable-section{margin-bottom:7px;padding-top:4px;padding-bottom:4px;}
+#cv-root .page.single-combined .summary-text{line-height:1.25;font-size:9px;}
+#cv-root .page.single-combined .timeline-item,#cv-root .page.single-combined .project-item{margin-bottom:4px;padding:4px;}
+#cv-root .page.single-combined .side-block{margin-bottom:8px;padding-bottom:5px;}
+#cv-root .page.single-combined .section-title{margin:4px 0;font-size:11px;}
+#cv-root .page.single-combined .ed{overflow-wrap:anywhere;}
+
+
+
+/* Reliable single-page A4 layout and image editing workspace */
+#cv-root .page.single-combined{width:210mm!important;height:297mm!important;min-height:297mm!important;max-height:297mm!important;overflow:hidden!important;grid-template-columns:71mm 139mm!important;align-items:stretch!important;page-break-after:auto!important;}
+#cv-root .page.single-combined>.sidebar{grid-column:1!important;grid-row:1!important;width:71mm!important;min-width:0!important;height:100%!important;min-height:0!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;overflow:hidden!important;}
+#cv-root .page.single-combined>.main{grid-column:2!important;grid-row:1!important;width:139mm!important;min-width:0!important;height:100%!important;min-height:0!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;overflow:hidden!important;}
+#cv-root .page.single-combined .editable-section{break-inside:avoid;page-break-inside:avoid;max-width:100%;}
+#cv-root .page.single-combined .fx-item,#cv-root .page.single-combined .cv-canvas-object{max-width:100%;}
+.image-edit-modal{display:none;position:fixed;inset:0;background:rgba(2,6,23,.82);z-index:5000;align-items:center;justify-content:center;padding:10px;}
+.image-edit-modal.open{display:flex}.image-edit-panel{width:min(900px,98vw);max-height:96vh;overflow:auto;background:#fff;color:#0f172a;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px;box-shadow:0 20px 80px #0008}
+.image-edit-head,.image-edit-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between}.image-edit-tools{justify-content:flex-start;padding:8px;background:#f1f5f9;border-radius:9px;font-size:12px}.image-edit-tools label{display:inline-flex;align-items:center;gap:5px}.image-edit-stage{display:flex;align-items:center;justify-content:center;min-height:220px;max-height:68vh;overflow:auto;background:repeating-conic-gradient(#e2e8f0 0 25%,#fff 0 50%) 50%/18px 18px;border-radius:8px;padding:8px}.image-edit-stage canvas{max-width:100%;max-height:64vh;touch-action:none;cursor:crosshair}.image-edit-foot{font-size:12px;color:#475569}
+@media print{.image-edit-modal{display:none!important}#cv-root .page.single-combined{height:297mm!important;min-height:297mm!important;max-height:297mm!important;}}
+
+  </style>
+
+<style>
+.cv-text-selected{position:relative!important;outline:1px dashed #2563eb!important;outline-offset:2px;cursor:move!important;touch-action:none;}
+.cv-text-resize{position:absolute;right:-9px;bottom:-9px;width:18px;height:18px;border-radius:50%;background:#2563eb;color:#fff;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font:12px Arial;z-index:80;cursor:nwse-resize;user-select:none;}
+@media print{.cv-text-selected{outline:none!important}.cv-text-resize{display:none!important}}
+@media screen and (max-width:700px){.image-edit-panel{max-height:98vh;padding:8px}.image-edit-tools{gap:5px}.image-edit-tools .tb-btn{font-size:10px;padding:6px}.image-edit-stage{max-height:58vh}}
+</style>
+</head>
+<body>
+
+  <!-- ==================== STUDIO BAR ==================== -->
+  <div class="studio-shell no-print" id="studioShell" ondblclick="toggleRibbon(event)">
+    <div class="studio-top">
+      <div class="brand-title">
+        <span>CV STUDIO PRO</span>
+        <span class="doc-badge" id="activeDocName">Untitled CV</span>
+      </div>
+      <div class="top-actions">
+        <button class="tb-btn" onclick="undo()" id="undoBtn" disabled title="Undo (Ctrl+Z)">&#8617;</button>
+        <button class="tb-btn" onclick="redo()" id="redoBtn" disabled title="Redo (Ctrl+Y)">&#8618;</button>
+        <button class="tb-btn success" onclick="saveCurrentDoc()" title="Save">Save</button>
+        <button class="tb-btn" id="freehandBtn" onclick="toggleFreehand()" title="Freehand Draw">&#9998; Draw</button>
+        <div class="freehand-bar" id="freehandBar">
+          <button class="tb-btn" id="fhPenBtn" onclick="setFreehandTool('pen')">Pen</button>
+          <button class="tb-btn" id="fhMarkerBtn" onclick="setFreehandTool('marker')">Marker</button>
+          <button class="tb-btn" id="fhEraserBtn" onclick="setFreehandTool('eraser')">Eraser</button>
+          <input type="color" id="fhColor" value="#0F172A" onchange="fhColor=this.value" style="width:22px;height:20px;border:none;background:transparent;">
+          <input type="range" id="fhSize" min="1" max="14" value="3" oninput="fhSize=Number(this.value)" style="width:54px;">
+          <button class="tb-btn" onclick="undoFreehand()">&#8617;</button>
+          <button class="tb-btn danger" onclick="clearFreehand()">Clr</button>
+        </div>
+        <button class="tb-btn warning" onclick="openModal('settingsModal')" title="UI Settings">&#9881;</button>
+        <button class="tb-btn primary" onclick="window.print()">PDF</button>
+        <button class="corner-menu-btn" onclick="openDrawer()" title="Menu">&#9776;</button>
+      </div>
+    </div>
+
+    <div class="tab-nav">
+      <button class="tab-btn active" onclick="openTab('tab-file', this)">1. File &amp; Templates</button>
+      <button class="tab-btn" onclick="openTab('tab-formats', this)">2. Formats &amp; Blank</button>
+      <button class="tab-btn" onclick="openTab('tab-theme', this)">3. Smart Theme</button>
+      <button class="tab-btn" onclick="openTab('tab-media', this)">4. Photo, Sign &amp; Images</button>
+      <button class="tab-btn" onclick="openTab('tab-edit', this)">5. Sections &amp; Text</button>
+      <button class="tab-btn" onclick="openTab('tab-master', this)">6. Master Pro Hub (180+)</button>
+    </div>
+
+    <div class="tab-panels">
+      <!-- TAB 1 -->
+      <div class="tab-panel active" id="tab-file">
+        <div class="tb-group">
+          <button class="tb-btn primary" onclick="loadTemplate('amit_ghost')">Ghost Guide (EN+BN)</button>
+          <button class="tb-btn" onclick="loadTemplate('amit_en')">Amit PDF (EN)</button>
+          <button class="tb-btn" onclick="loadTemplate('amit_bn')">অমিত সিভি (BN)</button>
+          <button class="tb-btn" onclick="lockDefaultCV()">Set as Default</button>
+          <button class="tb-btn" id="pageToggleBtn" onclick="togglePages()">2 Pages</button>
+        </div>
+        <div class="tb-group" id="pageManager">
+          <span class="tb-label">CV Layout</span>
+          <button class="tb-btn active" id="singleModeBtn" onclick="setPageMode('single')">Single Page</button>
+          <button class="tb-btn" id="multiModeBtn" onclick="setPageMode('multi')">Multiple Pages</button>
+          <button class="tb-btn" onclick="addCvPage()">+ Add Page</button>
+          <button class="tb-btn danger" onclick="removeCvPage()">− Remove Last</button>
+          <span class="tb-label" id="pageCountLabel">2 pages</span>
+        </div>
+        <div class="tb-group">
+          <button class="tb-btn" onclick="saveAsNewDoc()">Save As</button>
+          <button class="tb-btn" onclick="saveDraft()">Save Draft</button>
+          <button class="tb-btn" onclick="openDraft()">Open Draft</button>
+        </div>
+      </div>
+
+      <!-- TAB 2 -->
+      <div class="tab-panel" id="tab-formats">
+        <button class="fmt-chip active" data-fmt="fmt-sidebar" onclick="setFormat('fmt-sidebar')">01. Navy</button>
+        <button class="fmt-chip" data-fmt="fmt-minimal" onclick="setFormat('fmt-minimal')">02. Right Split</button>
+        <button class="fmt-chip" data-fmt="fmt-corporate" onclick="setFormat('fmt-corporate')">03. Corporate</button>
+        <button class="fmt-chip" data-fmt="fmt-classic" onclick="setFormat('fmt-classic')">04. Academic</button>
+        <button class="fmt-chip" data-fmt="fmt-topband" onclick="setFormat('fmt-topband')">05. Top Band</button>
+        <button class="fmt-chip" data-fmt="fmt-ribbon" onclick="setFormat('fmt-ribbon')">06. Ribbon</button>
+        <button class="fmt-chip" data-fmt="fmt-swiss" onclick="setFormat('fmt-swiss')">07. Swiss</button>
+        <button class="fmt-chip" data-fmt="fmt-cards" onclick="setFormat('fmt-cards')">08. Bento</button>
+        <button class="fmt-chip" data-fmt="fmt-elegant" onclick="setFormat('fmt-elegant')">09. Serif</button>
+        <button class="fmt-chip" data-fmt="fmt-timeline-pro" onclick="setFormat('fmt-timeline-pro')">10. Tech Pro</button>
+        <button class="fmt-chip" data-fmt="fmt-compact" onclick="setFormat('fmt-compact')">11. ATS 1-Col</button>
+        <button class="fmt-chip" data-fmt="fmt-grad-side" onclick="setFormat('fmt-grad-side')">12. Glass</button>
+        <button class="fmt-chip" data-fmt="fmt-two-tone" onclick="setFormat('fmt-two-tone')">13. L-Frame</button>
+        <button class="fmt-chip" data-fmt="fmt-govt" onclick="setFormat('fmt-govt')">14. BD Biodata</button>
+        <button class="fmt-chip" data-fmt="fmt-z01-blue" onclick="setFormat('fmt-z01-blue')">Z01. Modern Blue</button>
+        <button class="fmt-chip" data-fmt="fmt-z02-classic" onclick="setFormat('fmt-z02-classic')">Z02. Classic Pro</button>
+        <button class="fmt-chip" data-fmt="fmt-z03-minimal" onclick="setFormat('fmt-z03-minimal')">Z03. Minimal Clean</button>
+        <button class="fmt-chip" data-fmt="fmt-z04-navy" onclick="setFormat('fmt-z04-navy')">Z04. Executive Navy</button>
+        <button class="fmt-chip" data-fmt="fmt-z05-creative" onclick="setFormat('fmt-z05-creative')">Z05. Creative Side</button>
+        <button class="fmt-chip" data-fmt="fmt-z06-serif" onclick="setFormat('fmt-z06-serif')">Z06. Elegant Serif</button>
+        <button class="fmt-chip" data-fmt="fmt-z07-ats" onclick="setFormat('fmt-z07-ats')">Z07. ATS 1-Col</button>
+        <button class="fmt-chip" data-fmt="fmt-z08-student" onclick="setFormat('fmt-z08-student')">Z08. Student Acad.</button>
+        <button class="fmt-chip" data-fmt="fmt-z09-teal" onclick="setFormat('fmt-z09-teal')">Z09. Teal Modern</button>
+        <button class="fmt-chip" data-fmt="fmt-z10-compact" onclick="setFormat('fmt-z10-compact')">Z10. Compact 2-Col</button>
+        <button class="tb-btn danger" onclick="openModal('blankSizeModal')">Blank Page</button>
+        <button class="tb-btn success" id="restoreBlankBtn" style="display:none;" onclick="restoreFromBlank()">Restore Old CV</button>
+      </div>
+
+      <!-- TAB 3 -->
+      <div class="tab-panel" id="tab-theme">
+        <div class="tb-group">
+          <span class="color-dot" style="background:#0B1F3A;" onclick="setTheme('')"></span>
+          <span class="color-dot" style="background:#1E293B;" onclick="setTheme('theme-slate')"></span>
+          <span class="color-dot" style="background:#064E3B;" onclick="setTheme('theme-emerald')"></span>
+          <span class="color-dot" style="background:#4C0519;" onclick="setTheme('theme-maroon')"></span>
+          <span class="color-dot" style="background:#312E81;" onclick="setTheme('theme-indigo')"></span>
+          <span class="color-dot" style="background:#18181B;" onclick="setTheme('theme-charcoal')"></span>
+          <span class="color-dot" style="background:#134E4A;" onclick="setTheme('theme-teal')"></span>
+          <span class="color-dot" style="background:#451A03;" onclick="setTheme('theme-gold')"></span>
+        </div>
+        <div class="tb-group">
+          <input type="text" id="themePrompt" class="tb-input" placeholder="e.g. Dark Tech, Royal Gold, Medical" style="width:170px;">
+          <button class="tb-btn primary" onclick="applyThemePrompt()">Apply Style</button>
+        </div>
+        <div class="tb-group">
+          <span class="tb-label">Sidebar</span><input type="color" value="#0B1F3A" oninput="setSideColor(this.value)">
+          <span class="tb-label">Accent</span><input type="color" value="#1D4ED8" oninput="setAccentAll(this.value)">
+          <span class="tb-label">Text</span><input type="color" value="#0F172A" oninput="setVar('--text-dark',this.value)">
+          <button class="tb-btn danger" onclick="resetDesign()">Reset Design</button>
+        </div>
+        <label class="tb-btn" style="cursor:pointer;">
+          Photo → Theme
+          <input type="file" id="themeImgInput" accept="image/*" style="display:none;">
+        </label>
+        <div class="tb-group">
+          <span class="tb-label">Size</span>
+          <input type="range" min="0.85" max="1.15" step="0.05" value="1" oninput="document.documentElement.style.setProperty('--scale', this.value)" style="width:65px;">
+          <span class="tb-label">Line</span>
+          <input type="range" min="1.2" max="2" step="0.05" value="1.5" oninput="setVar('--line-h',this.value)" style="width:55px;">
+          <span class="tb-label">Gap</span>
+          <input type="range" min="6" max="24" step="1" value="14" oninput="document.documentElement.style.setProperty('--sec-gap', this.value+'px')" style="width:60px;">
+        </div>
+      </div>
+
+      <!-- TAB 4 -->
+      <div class="tab-panel" id="tab-media">
+        <label class="tb-btn primary" style="cursor:pointer;">Upload Photo<input type="file" id="photoInput" accept="image/*" style="display:none;"></label>
+        <button class="tb-btn" onclick="cyclePhotoShape()">Shape</button>
+        <button class="tb-btn" onclick="document.body.classList.toggle('hide-photo')">Show/Hide Photo</button>
+        <button class="tb-btn" onclick="openModal('sigModal')">Signature (Upload/Draw/BG)</button>
+        <label class="tb-btn primary" style="cursor:pointer;">+ Add Image / QR<input type="file" id="fxInput" accept="image/*" style="display:none;"></label>
+        <span class="tb-label">ছবি/QR যোগ করে টেনে সরান, ↘ দিয়ে ছোট-বড় করুন, × দিয়ে মুছুন</span>
+        <button class="tb-btn" onclick="cycleImageFit()">Crop / Fit</button>
+        <button class="tb-btn" onclick="cropImageZoom(-0.1)">− Crop</button>
+        <button class="tb-btn" onclick="cropImageZoom(0.1)">+ Crop</button>
+        <button class="tb-btn" onclick="setImageBorder()">Image Border</button>
+        <button class="tb-btn primary" onclick="openImageCrop()">Manual Crop</button>
+        <button class="tb-btn" onclick="openBgRemover()">BG Remover</button>
+      </div>
+
+      <!-- TAB 5 -->
+      <div class="tab-panel" id="tab-edit">
+        <div class="tb-group">
+          <button class="tb-btn" onclick="addTypedSection('text')">+ Text</button>
+          <button class="tb-btn" onclick="addTypedSection('timeline')">+ Timeline</button>
+          <button class="tb-btn" onclick="addTypedSection('cards')">+ Project</button>
+          <button class="tb-btn" onclick="addTypedSection('skills')">+ Skills</button>
+          <button class="tb-btn" onclick="addTypedSection('side-table')">+ Side Info</button>
+          <button class="tb-btn" onclick="addCanvasShape('rect')">▭ Rectangle</button>
+          <button class="tb-btn" onclick="addCanvasShape('circle')">○ Circle</button>
+          <button class="tb-btn" onclick="addCanvasShape('triangle')">△ Triangle</button>
+          <button class="tb-btn" onclick="addCanvasShape('line')">／ Line</button>
+          <button class="tb-btn" onclick="addCanvasShape('star')">☆ Star</button>
+          <button class="tb-btn" onclick="addCanvasShape('diamond')">◇ Diamond</button>
+          <button class="tb-btn" onclick="addCanvasShape('hexagon')">⬡ Hexagon</button>
+          <button class="tb-btn" onclick="addCanvasShape('arrow')">➜ Arrow</button>
+          <button class="tb-btn" onclick="addCanvasShape('rounded')">▢ Rounded</button>
+          <button class="tb-btn danger" onclick="deleteSelectedCanvasObject()">Delete Object</button>
+          <button class="tb-btn" onclick="addCanvasChart('bar')">▥ Bar Chart</button>
+          <button class="tb-btn" onclick="addCanvasChart('pie')">◔ Pie Chart</button>
+          <button class="tb-btn" onclick="addCanvasChart('line')">⌁ Line Chart</button>
+          <button class="tb-btn" onclick="addCanvasChart('area')">▱ Area Chart</button>
+          <button class="tb-btn" onclick="addCanvasChart('radar')">⬡ Radar Chart</button>
+          <button class="tb-btn" onclick="addCanvasChart('horizontal')">↔ Horizontal Chart</button>
+          <button class="tb-btn" onclick="cycleChartTheme()">Chart Theme</button>
+        </div>
+        <div class="tb-group">
+          <button class="tb-btn" onmousedown="event.preventDefault(); execFmt('bold')"><b>B</b></button>
+          <button class="tb-btn" onmousedown="event.preventDefault(); execFmt('italic')"><i>I</i></button>
+          <button class="tb-btn" onmousedown="event.preventDefault(); execFmt('underline')"><u>U</u></button>
+          <button class="tb-btn" onmousedown="event.preventDefault(); execFmt('insertUnorderedList')">&bull; List</button>
+          <button class="tb-btn" onmousedown="event.preventDefault(); execFmt('justifyLeft')">L</button>
+          <button class="tb-btn" onmousedown="event.preventDefault(); execFmt('justifyCenter')">C</button>
+          <button class="tb-btn" onmousedown="event.preventDefault(); execFmt('justifyRight')">R</button>
+          <button class="tb-btn" onmousedown="event.preventDefault(); execFmt('justifyFull')">J</button>
+        </div>
+        <div class="tb-group">
+          <span class="tb-label">Font</span>
+          <select class="tb-select" onchange="setCvFont(this.value)">
+            <option value="'Inter', 'Hind Siliguri', sans-serif">Inter + Hind</option>
+            <option value="'Poppins', 'Hind Siliguri', sans-serif">Poppins + Hind</option>
+            <option value="'Plus Jakarta Sans', 'Hind Siliguri', sans-serif">Jakarta + Hind</option>
+            <option value="'Hind Siliguri', sans-serif">Hind Siliguri</option>
+            <option value="Georgia, 'Noto Serif Bengali', serif">Serif + Bangla</option>
+          </select>
+          <select class="tb-select" onchange="applyTextStyle(this.value)">
+            <option value="">Text Style</option>
+            <option value="normal">Normal</option>
+            <option value="quote">Quote Box</option>
+            <option value="highlight">Highlight</option>
+            <option value="heading">Bold Accent</option>
+            <option value="uppercase">UPPERCASE</option>
+          </select>
+        </div>
+        <div class="tb-group">
+          <span class="tb-label">Selected text</span>
+          <input type="color" value="#111827" title="Text color" onchange="selStyle('color',this.value)">
+          <input type="color" value="#FDE047" title="Highlight" onchange="selStyle('backgroundColor',this.value)">
+          <select class="tb-select" onchange="if(this.value){selStyle('fontFamily',this.value);this.selectedIndex=0}"><option value="">Font…</option><option value="'Inter', 'Hind Siliguri', sans-serif">Inter</option><option value="'Poppins', 'Hind Siliguri', sans-serif">Poppins</option><option value="'Hind Siliguri', sans-serif">Hind Siliguri</option><option value="'Noto Serif Bengali', serif">Noto Serif Bengali</option><option value="Georgia, serif">Georgia</option><option value="'Courier New', monospace">Courier</option></select>
+          <select class="tb-select" onchange="if(this.value){selStyle('fontSize',this.value);this.selectedIndex=0}"><option value="">Size…</option><option value="9px">9</option><option value="10px">10</option><option value="11px">11</option><option value="12px">12</option><option value="13px">13</option><option value="14px">14</option><option value="16px">16</option><option value="18px">18</option><option value="20px">20</option><option value="24px">24</option><option value="28px">28</option><option value="32px">32</option></select>
+          <button class="tb-btn" onmousedown="event.preventDefault(); execFmt('removeFormat')">Clear</button>
+        </div>
+      </div>
+
+      <!-- TAB 6: CV MASTER PRO HUB (180+ FUNCTIONS) -->
+      <div class="tab-panel" id="tab-master">
+        <div class="tb-group">
+          <button class="tb-btn primary" onclick="openModal('aiModal')">&#10024; AI Tools</button>
+          <button class="tb-btn warning" onclick="checkATS()">ATS Score</button>
+          <button class="tb-btn" onclick="openModal('coverModal')">Cover Letter</button>
+          <button class="tb-btn" onclick="openModal('trackerModal')">Job Tracker</button>
+          <button class="tb-btn" onclick="openModal('myCvsModal')">My CVs &amp; Trash</button>
+        </div>
+        <div class="tb-group">
+          <button class="tb-btn" onclick="toggleWatermark()">Watermark</button>
+          <button class="tb-btn" onclick="togglePageSize()">A4 / Letter</button>
+          <button class="tb-btn" onclick="exportTXT()">Export TXT</button>
+          <label class="tb-btn" style="cursor:pointer;">Import TXT<input type="file" id="importTxtInput" accept=".txt" style="display:none;"></label>
+          <button class="tb-btn" onclick="openModal('helpModal')">Help &amp; About</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 3-LINE SLIDE DRAWER ==================== -->
+  <div class="drawer-backdrop no-print" id="drawer" onclick="if(event.target===this) closeDrawer()">
+    <div class="drawer-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:6px;border-bottom:1px solid var(--ui-border);">
+        <strong style="font-size:13px;">&#9776; Master Menu</strong>
+        <button class="tb-btn danger" onclick="closeDrawer()">&times;</button>
+      </div>
+
+      <div class="drawer-section-title">Device Modes (PC / Tab / Phone)</div>
+      <div class="mode-grid">
+        <button class="tb-btn" onclick="setDeviceMode('pc'); closeDrawer();">PC</button>
+        <button class="tb-btn" onclick="setDeviceMode('tab'); closeDrawer();">Tab</button>
+        <button class="tb-btn" onclick="setDeviceMode('phone'); closeDrawer();">Phone</button>
+      </div>
+
+      <div class="drawer-section-title">Default Language &amp; Templates</div>
+      <button class="drawer-item" onclick="loadTemplate('amit_en'); closeDrawer();"><span class="drawer-icon">&#128196;</span>Default CV (English)</button>
+      <button class="drawer-item" onclick="loadTemplate('amit_bn'); closeDrawer();"><span class="drawer-icon">&#127463;&#127465;</span>Default CV (বাংলা অনুবাদ)</button>
+      <button class="drawer-item" onclick="loadTemplate('amit_ghost'); closeDrawer();"><span class="drawer-icon">&#9998;</span>Ghost Guide (EN+BN)</button>
+
+      <div class="drawer-section-title">Import &amp; Export</div>
+      <button class="drawer-item" onclick="closeDrawer(); window.print();"><span class="drawer-icon">&#128424;</span>Export PDF / Print</button>
+      <button class="drawer-item" onclick="closeDrawer(); exportWord();"><span class="drawer-icon">&#128221;</span>Export Word (.doc)</button>
+      <button class="drawer-item" onclick="closeDrawer(); exportImage('png');"><span class="drawer-icon">&#128444;</span>Export Image (PNG)</button>
+      <button class="drawer-item" onclick="closeDrawer(); exportImage('jpg');"><span class="drawer-icon">&#127912;</span>Export Image (JPG)</button>
+      <button class="drawer-item" onclick="closeDrawer(); exportTXT();"><span class="drawer-icon">&#128195;</span>Export Text (.txt)</button>
+      <button class="drawer-item" onclick="closeDrawer(); exportJSON();"><span class="drawer-icon">&#128190;</span>Export Backup (.json)</button>
+      <label class="drawer-item" style="cursor:pointer;"><span class="drawer-icon">&#128228;</span>Import Backup (.json)<input type="file" id="importJsonInput" accept=".json" style="display:none;"></label>
+
+      <div class="drawer-section-title">Menu Dock Position</div>
+      <div class="mode-grid">
+        <button class="tb-btn" onclick="setDockPosition('top')">Top</button>
+        <button class="tb-btn" onclick="setDockPosition('bottom')">Bottom</button>
+        <button class="tb-btn" onclick="setDockPosition('left')">Left</button>
+      </div>
+      <div class="mode-grid" style="margin-top:4px;">
+        <button class="tb-btn" onclick="setDockPosition('right')">Right</button>
+        <button class="tb-btn" onclick="closeDrawer(); openModal('settingsModal');">UI Settings</button>
+        <button class="tb-btn" onclick="closeDrawer(); document.getElementById('studioShell').classList.toggle('ribbon-hidden');">Hide Bar</button>
+      </div>
+
+      <div class="drawer-section-title">App UI Theme</div>
+      <div class="mode-grid">
+        <button class="tb-btn" onclick="setAppUiTheme('')">Mono</button>
+        <button class="tb-btn" onclick="setAppUiTheme('ui-indigo')">Indigo</button>
+        <button class="tb-btn" onclick="setAppUiTheme('ui-charcoal')">Dark</button>
+      </div>
+
+      <div class="drawer-section-title">Tools &amp; Vault</div>
+      <button class="drawer-item" onclick="closeDrawer(); openModal('myCvsModal');"><span class="drawer-icon">&#128193;</span>My CVs &amp; Trash Bin</button>
+      <button class="drawer-item" onclick="closeDrawer(); openModal('aiModal');"><span class="drawer-icon">&#10024;</span>AI Tools</button>
+      <button class="drawer-item" onclick="closeDrawer(); openModal('trackerModal');"><span class="drawer-icon">&#128188;</span>Job Tracker</button>
+      <button class="drawer-item" onclick="closeDrawer(); openModal('helpModal');"><span class="drawer-icon">&#10067;</span>Guide &amp; About</button>
+    </div>
+  </div>
+
+  <!-- ==================== SIGNATURE MODAL ==================== -->
+  <div class="modal-backdrop no-print" id="sigModal" onclick="if(event.target===this) closeModal('sigModal')">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="color:var(--ui-accent);">Digital Signature</h3>
+        <button class="tb-btn danger" onclick="closeModal('sigModal')">&times;</button>
+      </div>
+      <canvas id="sigCanvas" width="440" height="140" style="width:100%;background:#fff;border-radius:8px;border:1px solid #94A3B8;touch-action:none;"></canvas>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;">
+        <button class="tb-btn primary" onclick="applyDrawnSig()">Use Drawn Sign</button>
+        <button class="tb-btn" onclick="clearSigCanvas()">Clear</button>
+        <label class="tb-btn success" style="cursor:pointer;">Upload (Auto Remove BG)<input type="file" id="sigUploadBg" accept="image/*" style="display:none;"></label>
+        <label class="tb-btn" style="cursor:pointer;">Upload (Keep BG)<input type="file" id="sigUploadRaw" accept="image/*" style="display:none;"></label>
+        <button class="tb-btn danger" onclick="removeSig()">Remove Sign</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AI TOOLS MODAL ==================== -->
+  <div class="modal-backdrop no-print" id="aiModal" onclick="if(event.target===this) closeModal('aiModal')">
+    <div class="modal-card wide">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="color:var(--ui-accent);">&#10024; AI Assistant (Summary, Objective, Skills)</h3>
+        <button class="tb-btn danger" onclick="closeModal('aiModal')">&times;</button>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+        <input type="text" id="aiRoleInput" class="tb-input" placeholder="Target Job / Role (e.g. Digital Marketer, Student, Accountant)" style="flex:1;min-width:200px;">
+        <button class="tb-btn primary" onclick="generateAISummary()">Generate Summary</button>
+        <button class="tb-btn success" onclick="generateAIObjective()">Generate Objective</button>
+      </div>
+      <textarea id="aiOutput" class="tb-input" style="width:100%;height:110px;resize:vertical;" placeholder="Generated AI text will appear here..."></textarea>
+      <div style="margin-top:8px;display:flex;gap:8px;">
+        <button class="tb-btn primary" onclick="insertAIText('summary')">Insert into Profile</button>
+        <button class="tb-btn success" onclick="insertAIText('objective')">Insert into Objective</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== BLANK PAGE SIZE MODAL ==================== -->
+  <div class="modal-backdrop no-print" id="blankSizeModal" onclick="if(event.target===this) closeModal('blankSizeModal')">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="color:var(--ui-accent);">&#128196; Blank Page Size</h3>
+        <button class="tb-btn danger" onclick="closeModal('blankSizeModal')">&times;</button>
+      </div>
+      <div class="page-size-grid">
+        <button class="size-card" onclick="makeBlankPage(210, 297, 'A4')">A4<small>210 × 297 mm</small></button>
+        <button class="size-card" onclick="makeBlankPage(297, 420, 'A3')">A3<small>297 × 420 mm</small></button>
+        <button class="size-card" onclick="makeBlankPage(148, 210, 'A5')">A5<small>148 × 210 mm</small></button>
+        <button class="size-card" onclick="makeBlankPage(215.9, 279.4, 'Letter')">Letter<small>215.9 × 279.4 mm</small></button>
+        <button class="size-card" onclick="makeBlankPage(215.9, 355.6, 'Legal')">Legal<small>215.9 × 355.6 mm</small></button>
+      </div>
+      <div style="border-top:1px solid var(--ui-border);padding-top:10px;">
+        <div class="tb-label" style="margin-bottom:6px;">Custom Size (mm) / কাস্টম সাইজ:</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <input type="number" id="customPageW" class="tb-input" value="210" min="50" max="600" placeholder="Width (mm)" style="width:105px;">
+          <span class="tb-label">×</span>
+          <input type="number" id="customPageH" class="tb-input" value="297" min="50" max="800" placeholder="Height (mm)" style="width:105px;">
+          <button class="tb-btn primary" onclick="applyCustomBlankPage()">Create Blank Page</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== COVER LETTER MODAL ==================== -->
+  <div class="modal-backdrop no-print" id="coverModal" onclick="if(event.target===this) closeModal('coverModal')">
+    <div class="modal-card wide">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="color:var(--ui-accent);">&#128221; Cover Letter Builder</h3>
+        <button class="tb-btn danger" onclick="closeModal('coverModal')">&times;</button>
+      </div>
+      <textarea id="coverText" class="tb-input" style="width:100%;height:200px;">Dear Hiring Manager,
+
+I am writing to express my strong interest in the advertised position. With my academic background, certified computer skills, and eagerness to learn, I am confident in my ability to contribute effectively to your organization.
+
+Sincerely,
+[Your Name]</textarea>
+      <div style="margin-top:8px;display:flex;gap:8px;">
+        <button class="tb-btn primary" onclick="downloadCoverLetter()">Download Cover Letter (.txt)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JOB TRACKER MODAL ==================== -->
+  <div class="modal-backdrop no-print" id="trackerModal" onclick="if(event.target===this) closeModal('trackerModal')">
+    <div class="modal-card wide">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="color:var(--ui-accent);">&#128188; Job Application Tracker</h3>
+        <button class="tb-btn danger" onclick="closeModal('trackerModal')">&times;</button>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+        <input id="jtCompany" class="tb-input" placeholder="Company Name" style="flex:1;">
+        <input id="jtRole" class="tb-input" placeholder="Position" style="flex:1;">
+        <select id="jtStatus" class="tb-select"><option>Applied</option><option>Interview</option><option>Selected</option><option>Rejected</option></select>
+        <button class="tb-btn success" onclick="addJobTrack()">+ Add</button>
+      </div>
+      <div id="jtList" style="display:flex;flex-direction:column;gap:6px;font-size:12px;"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MY CVS & TRASH MODAL ==================== -->
+  <div class="modal-backdrop no-print" id="myCvsModal" onclick="if(event.target===this) closeModal('myCvsModal')">
+    <div class="modal-card wide">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="color:var(--ui-accent);">&#128193; My CVs &amp; Trash Bin</h3>
+        <button class="tb-btn danger" onclick="closeModal('myCvsModal')">&times;</button>
+      </div>
+      <div style="display:flex;gap:6px;margin-bottom:10px;">
+        <input id="newCvTitle" class="tb-input" placeholder="CV Name (e.g. Rahim Office CV)" style="flex:1;">
+        <button class="tb-btn primary" onclick="saveNamedCV()">Save Copy</button>
+      </div>
+      <div id="myCvsList" style="display:flex;flex-direction:column;gap:6px;font-size:12px;"></div>
+    </div>
+  </div>
+
+  <!-- ==================== HELP & ABOUT MODAL ==================== -->
+  <div class="modal-backdrop no-print" id="helpModal" onclick="if(event.target===this) closeModal('helpModal')">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="color:var(--ui-accent);">CV Master Pro — Guide &amp; About</h3>
+        <button class="tb-btn danger" onclick="closeModal('helpModal')">&times;</button>
+      </div>
+      <p style="font-size:12.5px;line-height:1.6;">
+        <b>Version:</b> 3.0 Ultimate (180+ Function Hub + 24 Formats)<br>
+        • যেকোনো লেখায় সরাসরি ক্লিক করে এডিট করুন।<br>
+        • উপরের বারে <b>ডাবল ক্লিক</b> করে মেনু লুকানো/দেখানো যাবে।<br>
+        • <b>Formats</b> ট্যাবে ২৪টি ফরম্যাট (আপনার দেওয়া ১০টি ZIP টেমপ্লেটসহ) আছে।<br>
+        • <b>Master Pro Hub</b> থেকে AI Assistant, ATS Checker, Cover Letter, Job Tracker এবং Watermark ব্যবহার করুন।
+      </p>
+    </div>
+  </div>
+
+  <!-- ==================== UI SETTINGS MODAL ==================== -->
+  <div class="modal-backdrop no-print" id="settingsModal" onclick="if(event.target===this) closeModal('settingsModal')">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="color:var(--ui-accent);">&#9881; UI Settings Dashboard</h3>
+        <button class="tb-btn danger" onclick="closeModal('settingsModal')">&times;</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;font-size:12.5px;">
+        <div>
+          <div class="tb-label" style="margin-bottom:4px;">Device Preview Mode</div>
+          <div class="mode-grid">
+            <button class="tb-btn" onclick="setDeviceMode('pc')">PC Mode</button>
+            <button class="tb-btn" onclick="setDeviceMode('tab')">Tab Mode</button>
+            <button class="tb-btn" onclick="setDeviceMode('phone')">Phone Mode</button>
+          </div>
+        </div>
+        <div>
+          <div class="tb-label" style="margin-bottom:4px;">Menu Dock</div>
+          <div class="mode-grid">
+            <button class="tb-btn" onclick="setDockPosition('top')">Top</button>
+            <button class="tb-btn" onclick="setDockPosition('bottom')">Bottom</button>
+            <button class="tb-btn" onclick="setDockPosition('left')">Left</button>
+          </div>
+        </div>
+        <div>
+          <div class="tb-label" style="margin-bottom:4px;">Default CV Templates</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="tb-btn primary" onclick="loadTemplate('amit_en'); closeModal('settingsModal');">English Default</button>
+            <button class="tb-btn" onclick="loadTemplate('amit_bn'); closeModal('settingsModal');">বাংলা Default</button>
+            <button class="tb-btn" onclick="loadTemplate('amit_ghost'); closeModal('settingsModal');">Ghost Guide</button>
+          </div>
+        </div>
+        <div>
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+            <input type="checkbox" checked onchange="autoSaveEnabled=this.checked; showToast(autoSaveEnabled?'Auto-Save ON':'Auto-Save OFF');">
+            <span>Auto-Save Changes</span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast no-print" id="toast"></div>
+
+  <!-- ==================== CV VIEWPORT ==================== -->
+  <div id="cv-viewport">
+    <div id="cv-root" class="fmt-sidebar"></div>
+  </div>
+
+
+  <div id="imageEditModal" class="image-edit-modal no-print" aria-hidden="true">
+    <div class="image-edit-panel">
+      <div class="image-edit-head"><strong id="imageEditTitle">Image Editor</strong><button type="button" class="tb-btn danger" onclick="closeImageEditor()">✕ Close</button></div>
+      <div class="image-edit-tools" id="cropTools">
+        <label>Ratio <select id="cropRatio" class="tb-select"><option value="free">Free</option><option value="9:16">9:16 Portrait</option><option value="16:9">16:9 Landscape</option><option value="1:1">1:1 Square</option><option value="4:3">4:3</option><option value="3:4">3:4</option><option value="3:2">3:2</option><option value="2:3">2:3</option><option value="5:4">5:4</option><option value="4:5">4:5</option><option value="2:1">2:1 Wide</option><option value="1:2">1:2 Tall</option><option value="circle">Circle</option></select></label>
+        <label><input type="checkbox" id="cropBorder"> Add crop border</label><label>Image layout <select id="imageWrapMode" class="tb-select" onchange="applyImageWrapMode(this.value)"><option value="inline">In Line with Text</option><option value="square">Square</option><option value="tight">Tight</option><option value="through">Through</option><option value="topbottom">Top &amp; Bottom</option><option value="behind">Behind Text</option><option value="front">In Front of Text</option></select></label>
+        <button class="tb-btn" onclick="resetCropSelection()">Reset</button><button class="tb-btn" onclick="rotateCropImage(-90)">↶ 90° Left</button><button class="tb-btn" onclick="rotateCropImage(90)">↷ 90° Right</button><button class="tb-btn" onclick="rotateCropImage(180)">180°</button><button class="tb-btn" onclick="flipCropImage('h')">Flip H</button><button class="tb-btn" onclick="flipCropImage('v')">Flip V</button><label>Angle <input id="cropAngle" type="range" min="-180" max="180" value="0" oninput="rotateCropToAngle(this.value)"></label><button class="tb-btn primary" onclick="applyManualCrop()">Apply Crop</button>
+      </div>
+      <div class="image-edit-tools" id="bgTools" style="display:none">
+        <button class="tb-btn" onclick="setBgMode('manual')">Manual Color</button><button class="tb-btn" onclick="setBgMode('auto')">Edge Color</button><button class="tb-btn primary" onclick="runAiBackgroundRemoval()">AI Auto Remove</button><button class="tb-btn" id="sampleBgBtn" onclick="armBgSample()">Pick Color</button><button class="tb-btn" onclick="setBgBrushMode('erase')">Erase Brush</button><button class="tb-btn" onclick="setBgBrushMode('restore')">Restore Brush</button><label>Brush <input id="bgBrushSize" type="range" min="8" max="180" value="42"></label>
+        <label>Tolerance <input id="bgTolerance" type="range" min="5" max="120" value="38"></label>
+        <label><input type="checkbox" id="bgSoftEdge" checked> Soft edge</label><label>Edge strength <input id="bgEdgeStrength" type="range" min="8" max="100" value="42"></label>
+        <button class="tb-btn" onclick="resetBgCanvas()">Reset</button><button class="tb-btn primary" onclick="applyBgRemoval()">Remove Background</button><button class="tb-btn success" onclick="commitBgRemoval()">Apply & Save</button>
+      </div>
+      <div class="image-edit-stage"><canvas id="imageEditCanvas"></canvas></div>
+      <div class="image-edit-foot" id="imageEditHint">ছবির উপর টেনে Crop area নির্বাচন করুন।</div>
+    </div>
+  </div>
+
+  <script>
+    const ICONS = {
+      phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
+      mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>',
+      pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+      link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
+      target: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>',
+      user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+      edu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>',
+      cert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>',
+      skill: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
+      code: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
+      doc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>'
+    };
+
+    const STORAGE_KEY = 'cv_studio_ultimate_active_v2';
+    const DEFAULT_CV_LOCK_KEY = 'cv_studio_ultimate_default_lock_v2';
+    const DRAFT_KEY = 'cv_studio_ultimate_draft_v2';
+    const BLANK_BACKUP_KEY = 'cv_studio_ultimate_blank_backup_v2';
+    const KEY_FREEHAND = 'cv_studio_master_freehand_v2';
+
+    const DEFAULT_PHOTO = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#1E293B"/><circle cx="100" cy="78" r="34" fill="#64748B"/><path d="M40 185c0-33 27-55 60-55s60 22 60 55" fill="#64748B"/><text x="100" y="192" text-anchor="middle" fill="#CBD5E1" font-size="13" font-family="sans-serif">Click Photo</text></svg>');
+    let currentPhotoSrc = DEFAULT_PHOTO;
+    let currentSigSrc = '';
+    let autoSaveEnabled = true;
+    let historyStack = [], historyIdx = -1, isRestoring = false;
+    let fhEnabled = false, fhTool = 'pen', fhColor = '#0F172A', fhSize = 3, fhDrawing = false, fhActiveCanvas = null, fhHistory = [];
+
+    const delItemBtn = '<button class="btn-del-item no-print" contenteditable="false">&times;</button>';
+    const secCtrl = '<div class="sec-controls no-print" contenteditable="false"><button class="mini-ctrl ctrl-move btn-up">&uarr;</button><button class="mini-ctrl ctrl-move btn-down">&darr;</button><button class="mini-ctrl ctrl-del btn-del-section">&times;</button></div>';
+
+    const mkEd = (text, ph) => `<span class="ed" contenteditable="true" data-placeholder="${ph || ''}">${text || ''}</span>`;
+    const mkContact = (icon, html, ph) => `<li class="contact-item editable-item">${delItemBtn}${icon}<div class="ed" contenteditable="true" data-placeholder="${ph || 'ফোন / ইমেইল লিখুন'}">${html || ''}</div></li>`;
+    const mkInfo = (k, v, ph) => `<div class="info-row editable-item">${delItemBtn}<span class="info-key ed" contenteditable="true">${k}</span><span class="info-val ed" contenteditable="true" data-placeholder="${ph || 'তথ্য লিখুন'}">${v || ''}</span></div>`;
+    const mkLang = (name, lvl, pct) => `<div class="lang-item editable-item">${delItemBtn}<div class="lang-head"><span class="ed" contenteditable="true">${name}</span><span class="lang-level ed" contenteditable="true">${lvl}</span></div><div class="progress-bar" onclick="adjustProgress(event, this)"><div class="progress-fill" style="width:${pct}%"></div></div></div>`;
+    const mkSoft = (txt) => `<li class="soft-item editable-item">${delItemBtn}<span class="soft-dot"></span><span class="ed" contenteditable="true" data-placeholder="দক্ষতা / গুণাবলি">${txt || ''}</span></li>`;
+    const mkTimeline = (t, d, s, m) => `<div class="timeline-item editable-item">${delItemBtn}<div class="tl-header"><div class="tl-title ed" contenteditable="true" data-placeholder="ডিগ্রি / পদের নাম">${t || ''}</div><span class="tl-date ed" contenteditable="true" data-placeholder="সাল / সময়">${d || ''}</span></div><div class="tl-subtitle ed" contenteditable="true" data-placeholder="প্রতিষ্ঠানের নাম">${s || ''}</div><div class="tl-meta ed" contenteditable="true" data-placeholder="বিবরণ / ফলাফল">${m || ''}</div></div>`;
+    const mkPill = (txt) => `<span class="skill-pill"><span class="ed" contenteditable="true" data-placeholder="স্কিল">${txt || ''}</span><button class="btn-del-pill no-print" contenteditable="false">&times;</button></span>`;
+    const mkSkillCard = (cat, pills) => `<div class="skill-card editable-item">${delItemBtn}<div class="skill-cat-title ed" contenteditable="true" data-placeholder="ক্যাটাগরির নাম">${cat || ''}</div><div class="pill-wrap">${pills.map(mkPill).join('')}</div><button class="add-row-btn no-print btn-add-pill" contenteditable="false">+ Skill</button></div>`;
+    const mkProject = (t, d) => `<div class="project-item editable-item">${delItemBtn}<div class="project-title ed" contenteditable="true" data-placeholder="প্রজেক্টের নাম">${t || ''}</div><p class="project-desc ed" contenteditable="true" data-placeholder="সংক্ষিপ্ত বিবরণ">${d || ''}</p></div>`;
+
+    function buildLayout(d) {
+      return `
+      <div class="page" id="page-1">
+        <aside class="sidebar">
+          <div class="photo-box">
+            <div class="photo-ring" onclick="document.getElementById('photoInput').click()"><img class="cv-photo" src="${currentPhotoSrc}" alt="Photo"></div>
+            <span class="cv-badge ed" contenteditable="true" data-placeholder="STUDENT CV / JOB CV">${d.badge}</span>
+          </div>
+          <div class="side-block editable-section">${secCtrl}<h3 class="side-section-title ed" contenteditable="true">${d.secContact}</h3><ul class="contact-list">${d.contacts.map(c => mkContact(ICONS[c.i], c.t, c.ph)).join('')}</ul><button class="add-row-btn no-print btn-add-contact" contenteditable="false">+ Add</button></div>
+          <div class="side-block editable-section">${secCtrl}<h3 class="side-section-title ed" contenteditable="true">${d.secAddress}</h3><ul class="contact-list">${mkContact(ICONS.pin, d.address, 'বর্তমান ঠিকানা / Present Address')}</ul></div>
+          <div class="side-block editable-section">${secCtrl}<h3 class="side-section-title ed" contenteditable="true">${d.secProfiles}</h3><ul class="contact-list">${d.profiles.map(p => mkContact(ICONS.link, p.t, p.ph)).join('')}</ul><button class="add-row-btn no-print btn-add-contact" contenteditable="false">+ Add</button></div>
+          
+        </aside>
+        <main class="main">
+          <header class="hero-header">
+            <h1 class="full-name ed" contenteditable="true" data-placeholder="সিভিদারের নাম / Full Name">${d.name}</h1>
+            <p class="tagline ed" contenteditable="true" data-placeholder="পেশা বা পরিচয় / Headline">${d.tagline}</p>
+          </header>
+          <section class="editable-section">${secCtrl}<h2 class="section-title"><span class="section-icon">${ICONS.target}</span><span class="ed" contenteditable="true">${d.secObj}</span></h2><p class="summary-text ed" contenteditable="true" data-placeholder="আপনার ক্যারিয়ার লক্ষ্য এখানে লিখুন / Write your career objective">${d.obj}</p></section>
+          <section class="editable-section">${secCtrl}<h2 class="section-title"><span class="section-icon">${ICONS.user}</span><span class="ed" contenteditable="true">${d.secProf}</span></h2><p class="summary-text ed" contenteditable="true" data-placeholder="আপনার সংক্ষিপ্ত পেশাগত পরিচিতি / Write professional profile">${d.prof}</p></section>
+          <section class="editable-section">${secCtrl}<h2 class="section-title"><span class="section-icon">${ICONS.edu}</span><span class="ed" contenteditable="true">${d.secEdu}</span></h2><div class="timeline">${d.edu.map(e => mkTimeline(e.t, e.d, e.s, e.m)).join('')}</div><button class="add-row-btn no-print btn-add-timeline" contenteditable="false">+ Add</button></section>
+          <section class="editable-section">${secCtrl}<h2 class="section-title"><span class="section-icon">${ICONS.cert}</span><span class="ed" contenteditable="true">${d.secCert}</span></h2><div class="timeline">${d.certs.map(c => mkTimeline(c.t, c.d, c.s, c.m)).join('')}</div><button class="add-row-btn no-print btn-add-timeline" contenteditable="false">+ Add</button></section>
+        </main>
+      </div>
+      <div class="page" id="page-2">
+        <aside class="sidebar">
+          <div class="side-block editable-section">${secCtrl}<h3 class="side-section-title ed" contenteditable="true">${d.secLang}</h3><div class="lang-list">${d.langs.map(l => mkLang(l.n, l.l, l.p)).join('')}</div><button class="add-row-btn no-print btn-add-lang" contenteditable="false">+ Add</button></div>
+          <div class="side-block editable-section">${secCtrl}<h3 class="side-section-title ed" contenteditable="true">${d.secSoft}</h3><ul class="soft-list">${d.softs.map(mkSoft).join('')}</ul><button class="add-row-btn no-print btn-add-soft" contenteditable="false">+ Add</button></div>
+          <div class="side-block editable-section">${secCtrl}<h3 class="side-section-title ed" contenteditable="true">${d.secPersonal}</h3><div class="info-grid">${d.personal.map(p => mkInfo(p[0], p[1], p[2])).join('')}</div><button class="add-row-btn no-print btn-add-info" contenteditable="false">+ Add</button></div>
+        </aside>
+        <main class="main">
+          <section class="editable-section">${secCtrl}<h2 class="section-title"><span class="section-icon">${ICONS.skill}</span><span class="ed" contenteditable="true">${d.secSkills}</span></h2><div class="skills-grid">${d.skills.map(s => mkSkillCard(s.c, s.p)).join('')}</div><button class="add-row-btn no-print btn-add-skillcard" contenteditable="false">+ Add Category</button></section>
+          <section class="editable-section">${secCtrl}<h2 class="section-title"><span class="section-icon">${ICONS.code}</span><span class="ed" contenteditable="true">${d.secProj}</span></h2><div class="project-list">${d.projects.map(p => mkProject(p.t, p.d)).join('')}</div><button class="add-row-btn no-print btn-add-project" contenteditable="false">+ Add</button></section>
+          <section class="declaration-box editable-section">${secCtrl}<h2 class="section-title"><span class="section-icon">${ICONS.doc}</span><span class="ed" contenteditable="true">${d.secDecl}</span></h2><p class="summary-text ed" contenteditable="true" data-placeholder="অঙ্গীকারনামা / Declaration">${d.decl}</p><div class="sig-row"><div class="ed" contenteditable="true" data-placeholder="স্থান ও তারিখ / Place & Date">${d.place}</div><div class="sig-wrap"><img class="sig-img ${currentSigSrc ? 'visible' : ''}" src="${currentSigSrc}" alt="Signature"><div class="sig-line ed" contenteditable="true" data-placeholder="স্বাক্ষর / Signature">${d.sig}</div></div></div></section>
+        </main>
+      </div>`;
+    }
+
+    const PRESETS = {
+      amit_ghost: {
+        badge: '', name: '', tagline: '',
+        secContact: 'Contact Info / যোগাযোগ',
+        contacts: [{ i: 'phone', t: '', ph: 'মোবাইল নম্বর / Phone Number' }, { i: 'mail', t: '', ph: 'ইমেইল ঠিকানা / Email Address' }],
+        secAddress: 'Address / ঠিকানা', address: '',
+        secProfiles: 'Online Profiles / লিংক', profiles: [{ t: '', ph: 'GitHub / LinkedIn লিংক' }, { t: '', ph: 'Facebook / Portfolio লিংক' }],
+        secObj: 'Career Objective / লক্ষ্য', obj: '',
+        secProf: 'Professional Profile / পরিচিতি', prof: '',
+        secEdu: 'Education / শিক্ষাগত যোগ্যতা', edu: [{ t: '', d: '', s: '', m: '' }, { t: '', d: '', s: '', m: '' }],
+        secCert: 'Certifications / প্রশিক্ষণ', certs: [{ t: '', d: '', s: '', m: '' }],
+        secLang: 'Languages / ভাষা', langs: [{ n: 'বাংলা / Bengali', l: 'Native', p: 100 }, { n: 'ইংরেজি / English', l: 'Good', p: 75 }],
+        secSoft: 'Soft Skills / গুণাবলি', softs: ['', '', ''],
+        secPersonal: 'Personal Info / ব্যক্তিগত তথ্য',
+        personal: [
+          ['Date of Birth / জন্ম তারিখ', '', 'দিন-মাস-বছর'],
+          ['Blood Group / রক্তের গ্রুপ', '', 'যেমন: O+, A+, B+'],
+          ['Nationality / জাতীয়তা', '', 'বাংলাদেশি / Bangladeshi'],
+          ['Gender / লিঙ্গ', '', 'পুরুষ / মহিলা'],
+          ['Marital Status / বৈবাহিক অবস্থা', '', 'অবিবাহিত / বিবাহিত']
+        ],
+        secSkills: 'Technical Skills / দক্ষতা', skills: [{ c: 'Office / অফিস', p: ['', ''] }, { c: 'Design / ডিজাইন', p: ['', ''] }],
+        secProj: 'Projects & Experience / প্রজেক্ট', projects: [{ t: '', d: '' }, { t: '', d: '' }],
+        secDecl: 'Declaration / অঙ্গীকারনামা', decl: '', place: '', sig: ''
+      },
+      amit_en: {
+        badge: 'STUDENT CV', name: 'AMIT RUDROPAL',
+        tagline: 'HSC Student (Business Studies) • Computer Applications, Digital Marketing & Creative Tech',
+        secContact: 'Contact Info',
+        contacts: [
+          { i: 'phone', t: '<strong>01311616423</strong> (Primary)<br>01316473560 (Secondary)' },
+          { i: 'mail', t: '<strong>amitrodro@gmail.com</strong> (Primary)<br>rodropaulamit@gmail.com<br>arodropaul@gmail.com<br>smartwork62433@gmail.com' }
+        ],
+        secAddress: 'Address', address: 'Nurjahan Tea Garden<br>Post Office: Patrokhola (3222)<br>Upazila: Kamalganj<br>District: Moulvibazar, Bangladesh',
+        secProfiles: 'Online Profiles', profiles: [
+          { t: '<strong>GitHub:</strong> github.com/amitrodro-png/mr-cutplay-app' },
+          { t: '<strong>Facebook:</strong> facebook.com/profile.php?id=61593703275598' }
+        ],
+        secObj: 'Career Objective', obj: 'Motivated and tech-savvy Business Studies student seeking academic growth, internships, and entry-level opportunities where I can apply my certified computer office skills, digital marketing knowledge, creative multimedia abilities, and emerging web development skills while continuously learning in a professional environment.',
+        secProf: 'Professional Profile', prof: 'Dedicated Higher Secondary Certificate (HSC) student at Sreemangal Government College with a strong foundation in Business Studies and certified training in Computer Office Applications (BTEB A+) and Digital Marketing. Passionate about combining business understanding with modern digital tools—including graphic design, photo and video editing, AI productivity tools, and foundational web and app development. Recognized for creativity, adaptability, and a proactive mindset toward learning new technologies.',
+        secEdu: 'Education', edu: [
+          { t: 'Higher Secondary Certificate (HSC)', d: 'Currently Studying • Exp. 2027', s: 'Sreemangal Government College', m: 'Academic Group: <strong>Business Studies</strong> | Expected Examination Year: 2027' },
+          { t: 'Secondary School Certificate (SSC)', d: 'Passed 2025', s: 'Syad Riyasat Ali High School', m: 'Successfully completed SSC examination. <strong>GPA: 3.39 / 5.00</strong>' }
+        ],
+        secCert: 'Professional Certifications', certs: [
+          { t: 'National Skill Standard Basic Course Examination, 2025', d: 'Issued: 21 Apr 2026', s: 'Bangladesh Technical Education Board (BTEB)', m: '<strong>Course:</strong> Computer Office Application (Duration: 360 Hours / 6 Months)<br><strong>Training Institute:</strong> E-Zone IT Institute, Moulvibazar • <strong>Exam Month:</strong> January 2026<br><strong>Result: A+</strong> (Result Published: 01 March 2026)' },
+          { t: 'Professional Digital Marketing Free Course', d: 'Issued: 13 Jul 2026', s: 'Skyline IT Institute', m: '<strong>Training Duration:</strong> 20 May 2026 – 10 July 2026<br>Completed practical training covering core digital marketing strategies and social media outreach.' }
+        ],
+        secLang: 'Languages', langs: [{ n: 'Bengali', l: 'Native', p: 100 }, { n: 'English', l: 'Intermediate', p: 70 }, { n: 'Hindi', l: 'Basic', p: 45 }],
+        secSoft: 'Soft Skills', softs: ['Communication Skills', 'Teamwork & Collaboration', 'Time Management', 'Creative Problem Solving', 'Eagerness to Learn'],
+        secPersonal: 'Personal Info',
+        personal: [['Date of Birth', '05 March 2009'], ['Blood Group', ''], ['Nationality', 'Bangladeshi'], ['Gender', 'Male'], ['Marital Status', 'Single']],
+        secSkills: 'Technical & Professional Skills', skills: [
+          { c: 'Office & Computing', p: ['Basic Computer Knowledge', 'Microsoft Word', 'Microsoft Excel', 'Microsoft PowerPoint', 'Internet & Email'] },
+          { c: 'Design & Multimedia', p: ['Photo Editing', 'Graphic Design', 'Video Editing'] },
+          { c: 'Digital Marketing & AI', p: ['Digital Marketing', 'Social Media Management', 'AI Tools Usage'] },
+          { c: 'Web & Technical', p: ['Basic Web Development', 'App Project Prototyping', 'GitHub Fundamentals'] }
+        ],
+        secProj: 'Projects & Practical Experience', projects: [
+          { t: '01. Graphic Design & Social Media Post Design', d: 'Designed clean visual graphics, banners, and engaging social media posts focusing on modern typography and color balance.' },
+          { t: '02. Photo & Video Editing Projects', d: 'Completed personal photo retouching, color adjustments, and short-form video editing projects for digital storytelling.' },
+          { t: '03. Creative Projects Using AI Tools', d: 'Explored modern AI tools for content ideation, productivity workflows, visual creation, and learning support.' },
+          { t: '04. Digital Marketing Practice', d: 'Applied course concepts to practice audience targeting, content planning, and digital promotion strategies.' },
+          { t: '05. Facebook Page Management', d: 'Practiced managing page layout, post scheduling, and maintaining consistent visual branding and engagement.' },
+          { t: '06. Website Design & Web Development', d: 'Built foundational web layouts and experimented with responsive page structures using basic web development technologies.' },
+          { t: '07. Personal App & Software Development Projects', d: 'Worked on self-initiated app concepts including the mr-cutplay-app repository hosted on GitHub to build hands-on technical skills.' }
+        ],
+        secDecl: 'Declaration', decl: 'I hereby declare that all the information stated above is true, accurate, and complete to the best of my knowledge and belief.', place: '<strong>Place:</strong> Moulvibazar, Bangladesh', sig: 'Amit RudroPal'
+      },
+      amit_bn: {
+        badge: 'শিক্ষার্থী জীবনবৃত্তান্ত', name: 'অমিত রুদ্রপাল',
+        tagline: 'এইচএসসি শিক্ষার্থী (ব্যবসায় শিক্ষা) • কম্পিউটার অ্যাপ্লিকেশন ও ডিজিটাল মার্কেটিং',
+        secContact: 'যোগাযোগের তথ্য',
+        contacts: [
+          { i: 'phone', t: '<strong>01311616423</strong> (প্রাথমিক)<br>01316473560 (বিকল্প)' },
+          { i: 'mail', t: '<strong>amitrodro@gmail.com</strong> (প্রাথমিক)<br>rodropaulamit@gmail.com<br>arodropaul@gmail.com<br>smartwork62433@gmail.com' }
+        ],
+        secAddress: 'স্থায়ী ঠিকানা', address: 'নুরজাহান চা বাগান<br>ডাকঘর: পাত্রখোলা (৩২২২)<br>উপজেলা: কমলগঞ্জ<br>জেলা: মৌলভীবাজার, বাংলাদেশ',
+        secProfiles: 'অনলাইন প্রোফাইল', profiles: [
+          { t: '<strong>GitHub:</strong> github.com/amitrodro-png/mr-cutplay-app' },
+          { t: '<strong>Facebook:</strong> facebook.com/profile.php?id=61593703275598' }
+        ],
+        secObj: 'ক্যারিয়ার লক্ষ্য', obj: 'ব্যবসায় শিক্ষা বিভাগের একজন আগ্রহী ও প্রযুক্তি-সচেতন শিক্ষার্থী হিসেবে এমন শিক্ষামূলক সুযোগ, ইন্টার্নশিপ বা প্রাথমিক পর্যায়ের কাজের সন্ধানে আছি, যেখানে আমি আমার সার্টিফাইড কম্পিউটার অফিস দক্ষতা, ডিজিটাল মার্কেটিং জ্ঞান, ক্রিয়েটিভ মাল্টিমিডিয়া ও ওয়েব ডেভেলপমেন্টের প্রাথমিক দক্ষতা কাজে লাগিয়ে নতুন কিছু শিখতে ও অবদান রাখতে পারব।',
+        secProf: 'পেশাগত পরিচিতি', prof: 'শ্রীমঙ্গল সরকারি কলেজের উচ্চ মাধ্যমিক (HSC) পর্যায়ের একজন নিয়মিত শিক্ষার্থী। বাংলাদেশ কারিগরি শিক্ষা বোর্ড (BTEB) থেকে কম্পিউটার অফিস অ্যাপ্লিকেশনে A+ সনদপ্রাপ্ত এবং ডিজিটাল মার্কেটিং বিষয়ে প্রশিক্ষণপ্রাপ্ত। গ্রাফিক্স ডিজাইন, ছবি ও ভিডিও এডিটিং, এআই প্রোডাক্টিভিটি টুলস এবং ওয়েব ও অ্যাপ ডেভেলপমেন্ট নিয়ে কাজ করতে আগ্রহী।',
+        secEdu: 'শিক্ষাগত যোগ্যতা', edu: [
+          { t: 'উচ্চ মাধ্যমিক সার্টিফিকেট (HSC)', d: 'অধ্যয়নরত • সম্ভাব্য ২০২৭', s: 'শ্রীমঙ্গল সরকারি কলেজ', m: 'বিভাগ: <strong>ব্যবসায় শিক্ষা</strong> | সম্ভাব্য পরীক্ষার বছর: ২০২৭' },
+          { t: 'মাধ্যমিক স্কুল সার্টিফিকেট (SSC)', d: 'উত্তীর্ণ ২০২৫', s: 'সৈয়দ রিয়াসত আলী উচ্চ বিদ্যালয়', m: 'এসএসসি পরীক্ষা সফলভাবে সম্পন্ন। <strong>জিপিএ: ৩.৩৯ / ৫.০০</strong>' }
+        ],
+        secCert: 'পেশাদার প্রশিক্ষণ ও সনদপত্র', certs: [
+          { t: 'ন্যাশনাল স্কিল স্ট্যান্ডার্ড বেসিক কোর্স পরীক্ষা, ২০২৫', d: 'সনদ ইস্যু: ২১ এপ্রিল ২০২৬', s: 'বাংলাদেশ কারিগরি শিক্ষা বোর্ড (BTEB)', m: '<strong>কোর্স:</strong> কম্পিউটার অফিস অ্যাপ্লিকেশন (৩৬০ ঘণ্টা / ৬ মাস)<br><strong>প্রতিষ্ঠান:</strong> ই-জোন আইটি ইনস্টিটিউট, মৌলভীবাজার • <strong>পরীক্ষা:</strong> জানুয়ারি ২০২৬<br><strong>ফলাফল: A+</strong> (প্রকাশ: ০১ মার্চ ২০২৬)' },
+          { t: 'প্রফেশনাল ডিজিটাল মার্কেটিং ফ্রি কোর্স', d: 'সনদ ইস্যু: ১৩ জুলাই ২০২৬', s: 'স্কাইলাইন আইটি ইনস্টিটিউট', m: '<strong>প্রশিক্ষণকাল:</strong> ২০ মে ২০২৬ – ১০ জুলাই ২০২৬<br>ডিজিটাল মার্কেটিং কৌশল ও সোশ্যাল মিডিয়া আউটরিচের ব্যবহারিক প্রশিক্ষণ সম্পন্ন।' }
+        ],
+        secLang: 'ভাষাগত দক্ষতা', langs: [{ n: 'বাংলা', l: 'মাতৃভাষা', p: 100 }, { n: 'ইংরেজি', l: 'মধ্যম মান', p: 70 }, { n: 'হিন্দি', l: 'প্রাথমিক', p: 45 }],
+        secSoft: 'সফট স্কিল', softs: ['যোগাযোগ দক্ষতা', 'দলগত কাজ ও সহযোগিতা', 'সময় ব্যবস্থাপনা', 'সৃজনশীল সমস্যা সমাধান', 'শেখার আগ্রহ'],
+        secPersonal: 'ব্যক্তিগত তথ্য',
+        personal: [['জন্ম তারিখ', '০৫ মার্চ ২০০৯'], ['রক্তের গ্রুপ', ''], ['জাতীয়তা', 'বাংলাদেশি'], ['লিঙ্গ', 'পুরুষ'], ['বৈবাহিক অবস্থা', 'অবিবাহিত']],
+        secSkills: 'কারিগরি ও পেশাদার দক্ষতা', skills: [
+          { c: 'অফিস ও কম্পিউটার', p: ['বেসিক কম্পিউটার জ্ঞান', 'Microsoft Word', 'Microsoft Excel', 'Microsoft PowerPoint', 'ইন্টারনেট ও ইমেইল'] },
+          { c: 'ডিজাইন ও মাল্টিমিডিয়া', p: ['ফটো এডিটিং', 'গ্রাফিক্স ডিজাইন', 'ভিডিও এডিটিং'] },
+          { c: 'ডিজিটাল মার্কেটিং ও এআই', p: ['ডিজিটাল মার্কেটিং', 'সোশ্যাল মিডিয়া ম্যানেজমেন্ট', 'AI টুলস ব্যবহার'] },
+          { c: 'ওয়েব ও টেকনিক্যাল', p: ['বেসিক ওয়েব ডেভেলপমেন্ট', 'অ্যাপ প্রজেক্ট প্রোটোটাইপিং', 'GitHub ব্যবহার'] }
+        ],
+        secProj: 'প্রজেক্ট ও ব্যবহারিক অভিজ্ঞতা', projects: [
+          { t: '০১. গ্রাফিক্স ডিজাইন ও সোশ্যাল মিডিয়া পোস্ট ডিজাইন', d: 'আধুনিক টাইপোগ্রাফি ও রঙের ভারসাম্য রেখে ব্যানার ও সোশ্যাল মিডিয়া পোস্ট ডিজাইন।' },
+          { t: '০২. ফটো ও ভিডিও এডিটিং প্রজেক্ট', d: 'ছবির কালার অ্যাডজাস্টমেন্ট, রিটাচিং ও শর্ট-ফর্ম ভিডিও এডিটিং প্রজেক্ট।' },
+          { t: '০৩. এআই টুলস ব্যবহার করে সৃজনশীল কাজ', d: 'কনটেন্ট আইডিয়া, প্রোডাক্টিভিটি ও ভিজ্যুয়াল তৈরিতে এআই টুলসের ব্যবহার।' },
+          { t: '০৪. ডিজিটাল মার্কেটিং অনুশীলন', d: 'অডিয়েন্স টার্গেটিং, কনটেন্ট পরিকল্পনা ও ডিজিটাল প্রমোশন অনুশীলন।' },
+          { t: '০৫. ফেসবুক পেজ ম্যানেজমেন্ট', d: 'পেজ লেআউট, পোস্ট শিডিউলিং ও ব্র্যান্ডিং ব্যবস্থাপনা।' },
+          { t: '০৬. ওয়েবসাইট ডিজাইন ও ওয়েব ডেভেলপমেন্ট', d: 'বেসিক ওয়েব প্রযুক্তি দিয়ে রেসপন্সিভ পেজ লেআউট তৈরি।' },
+          { t: '০৭. ব্যক্তিগত অ্যাপ ও সফটওয়্যার প্রজেক্ট', d: 'GitHub-এ mr-cutplay-app রিপোজিটরি নিয়ে ব্যবহারিক কাজ।' }
+        ],
+        secDecl: 'অঙ্গীকারনামা', decl: 'আমি এতদ্বারা ঘোষণা করছি যে, উপরে উল্লিখিত সকল তথ্য আমার জানামতে সম্পূর্ণ সত্য ও নির্ভুল।', place: '<strong>স্থান:</strong> মৌলভীবাজার, বাংলাদেশ', sig: 'অমিত রুদ্রপাল'
+      }
+    };
+
+    const root = document.getElementById('cv-root');
+    const showToast = (msg) => {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.style.display = 'block';
+      clearTimeout(window._tt); window._tt = setTimeout(() => t.style.display = 'none', 2200);
+    };
+
+    function openTab(id, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active'); btn.classList.add('active');
+    }
+    function toggleRibbon(e) {
+      if (e.target.closest('button,input,select,label,.tab-panels')) return;
+      document.getElementById('studioShell').classList.toggle('ribbon-hidden');
+    }
+    const openDrawer = () => document.getElementById('drawer').classList.add('open');
+    const closeDrawer = () => document.getElementById('drawer').classList.remove('open');
+    const openModal = (id) => document.getElementById(id).classList.add('open');
+    const closeModal = (id) => document.getElementById(id).classList.remove('open');
+
+    function setDeviceMode(m) {
+      document.body.classList.remove('mode-tab', 'mode-phone');
+      if (m === 'tab') document.body.classList.add('mode-tab');
+      if (m === 'phone') document.body.classList.add('mode-phone');
+      showToast('View: ' + m.toUpperCase());
+    }
+    function setDockPosition(pos) {
+      document.body.classList.remove('dock-bottom', 'dock-left', 'dock-right');
+      if (pos !== 'top') document.body.classList.add('dock-' + pos);
+      showToast('Dock: ' + pos.toUpperCase());
+    }
+    function setAppUiTheme(cls) {
+      document.body.classList.remove('ui-light', 'ui-indigo', 'ui-charcoal');
+      if (cls) document.body.classList.add(cls);
+    }
+
+    function ensureBloodGroupRow() {
+      document.querySelectorAll('.info-grid').forEach(grid => {
+        if (!/blood|রক্ত/i.test(grid.textContent)) {
+          grid.insertAdjacentHTML('beforeend', mkInfo('Blood Group / রক্তের গ্রুপ', '', 'যেমন: O+, A+, B+'));
+        }
+      });
+    }
+
+    function loadTemplate(key) {
+      root.innerHTML = buildLayout(PRESETS[key] || PRESETS.amit_ghost);
+      ensureBloodGroupRow();
+      initFreehandLayers();
+      saveCurrentDoc(true);
+      showToast('Loaded: ' + key);
+    }
+    function lockDefaultCV() {
+      localStorage.setItem(DEFAULT_CV_LOCK_KEY, JSON.stringify(getStateObject()));
+      showToast('Locked as Default CV!');
+    }
+
+    function setFormat(fmt) {
+      root.className = fmt;
+      document.querySelectorAll('.fmt-chip').forEach(c => c.classList.toggle('active', c.dataset.fmt === fmt));
+      saveCurrentDoc(true);
+    }
+    function makeBlankPage(wMm, hMm, label) {
+      const w = Number(wMm) || 210;
+      const h = Number(hMm) || 297;
+      try { localStorage.setItem(BLANK_BACKUP_KEY, JSON.stringify(getStateObject())); } catch (e) {}
+      root.innerHTML = `<div class="page" id="page-1" style="display:block;padding:18mm;width:${w}mm;min-height:${h}mm;"><div class="ed" contenteditable="true" data-placeholder="এখানে নিজে থেকে সিভি লেখা শুরু করুন / Start typing your blank CV (${label || (w + '×' + h + 'mm')})..." style="min-height:${Math.max(100, h - 36)}mm;"></div></div>`;
+      syncRestoreBlankBtn();
+      initFreehandLayers();
+      closeModal('blankSizeModal');
+      showToast('Blank page (' + (label || (w + '×' + h + 'mm')) + ') opened');
+    }
+    function applyCustomBlankPage() {
+      const w = Number(document.getElementById('customPageW').value);
+      const h = Number(document.getElementById('customPageH').value);
+      if (!w || !h || w < 50 || h < 50) return showToast('Valid Width & Height (min 50mm) দিন');
+      makeBlankPage(w, h, w + '×' + h + 'mm');
+    }
+    function restoreFromBlank() {
+      const b = localStorage.getItem(BLANK_BACKUP_KEY);
+      if (!b) return showToast('No backup found');
+      restoreStateObject(JSON.parse(b));
+      initFreehandLayers();
+      showToast('Previous CV restored!');
+    }
+    function syncRestoreBlankBtn() {
+      document.getElementById('restoreBlankBtn').style.display = localStorage.getItem(BLANK_BACKUP_KEY) ? 'inline-flex' : 'none';
+    }
+
+    function setTheme(cls) {
+      ['theme-slate','theme-emerald','theme-maroon','theme-indigo','theme-charcoal','theme-teal','theme-royal','theme-gold'].forEach(c => document.body.classList.remove(c));
+      if (cls) document.body.classList.add(cls);
+      document.documentElement.style.removeProperty('--primary');
+      document.documentElement.style.removeProperty('--primary-deep');
+      document.documentElement.style.removeProperty('--accent');
+      document.documentElement.style.removeProperty('--cyan');
+      ['--primary','--primary-deep','--accent','--cyan','--cyan-light'].forEach(n => document.body.style.removeProperty(n));
+      saveCurrentDoc(true);
+    }
+    function applyThemePrompt() {
+      const q = document.getElementById('themePrompt').value.toLowerCase();
+      if (/dark|tech|dev/.test(q)) { setTheme('theme-charcoal'); setFormat('fmt-timeline-pro'); }
+      else if (/gold|royal|luxury/.test(q)) { setTheme('theme-gold'); setFormat('fmt-elegant'); }
+      else if (/med|health|green|emerald/.test(q)) { setTheme('theme-emerald'); setFormat('fmt-ribbon'); }
+      else if (/bank|govt|formal|bd/.test(q)) { setTheme('theme-slate'); setFormat('fmt-govt'); }
+      else if (/pink|creative|indigo/.test(q)) { setTheme('theme-indigo'); setFormat('fmt-cards'); }
+      else setTheme('theme-royal');
+      showToast('Style applied!');
+    }
+
+    // Extract Theme from Photo
+    document.getElementById('themeImgInput').addEventListener('change', function(e) {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const c = document.createElement('canvas'); c.width = 16; c.height = 16;
+          const ctx = c.getContext('2d'); ctx.drawImage(img, 0, 0, 16, 16);
+          const d = ctx.getImageData(0, 0, 16, 16).data;
+          let r1=0,g1=0,b1=0,n=0;
+          for (let i=0;i<d.length;i+=4){ r1+=d[i]; g1+=d[i+1]; b1+=d[i+2]; n++; }
+          const hex = '#' + [r1/n, g1/n, b1/n].map(v => Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');
+          setSideColor(hex); setVar('--accent', hex);
+          showToast('Theme extracted from photo!');
+          saveCurrentDoc(true);
+        };
+        img.src = ev.target.result;
+      };
+      r.readAsDataURL(f);
+    });
+    function execFmt(cmd) { document.execCommand(cmd, false, null); saveCurrentDoc(true); }
+    function setCvFont(fontVal) {
+      document.documentElement.style.setProperty('--cv-font', fontVal);
+      document.documentElement.style.setProperty('--cv-head-font', fontVal);
+      saveCurrentDoc(true);
+      showToast('CV Font updated');
+    }
+    function applyTextStyle(styleKey) {
+      const sel = window.getSelection();
+      let el = sel && sel.anchorNode ? (sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement).closest('.ed') : null;
+      if (!el) el = lastEd;
+      if (!el || !root.contains(el)) return showToast('আগে কোনো লেখায় ক্লিক করুন');
+      el.style.borderLeft = ''; el.style.paddingLeft = ''; el.style.background = ''; el.style.fontWeight = ''; el.style.fontStyle = ''; el.style.textTransform = '';
+      if (styleKey === 'quote') { el.style.borderLeft = '3px solid var(--accent)'; el.style.paddingLeft = '8px'; el.style.fontStyle = 'italic'; }
+      else if (styleKey === 'highlight') { el.style.background = 'rgba(250, 204, 21, 0.25)'; }
+      else if (styleKey === 'heading') { el.style.fontWeight = '700'; }
+      else if (styleKey === 'uppercase') { el.style.textTransform = 'uppercase'; }
+      saveCurrentDoc(true);
+      showToast('Text style applied');
+    }
+    function adjustProgress(e, bar) {
+      const r = bar.getBoundingClientRect();
+      const pct = Math.max(10, Math.min(100, Math.round(((e.clientX - r.left) / r.width) * 100)));
+      bar.querySelector('.progress-fill').style.width = pct + '%';
+    }
+
+    function addTypedSection(type) {
+      const main = document.querySelector('#page-2 .main') || document.querySelector('#page-1 .main');
+      const side = document.querySelector('#page-1 .sidebar');
+      if (type === 'side-table' && side) {
+        side.insertAdjacentHTML('beforeend', `<div class="side-block editable-section">${secCtrl}<h3 class="side-section-title ed" contenteditable="true">Details</h3><div class="info-grid">${mkInfo('Label', '', 'তথ্য')}</div><button class="add-row-btn no-print btn-add-info" contenteditable="false">+ Add</button></div>`);
+      } else if (main) {
+        const decl = main.querySelector('.declaration-box');
+        let html = '';
+        if (type === 'text') html = `<section class="editable-section">${secCtrl}<h2 class="section-title"><span class="section-icon">${ICONS.doc}</span><span class="ed" contenteditable="true">New Section</span></h2><p class="summary-text ed" contenteditable="true" data-placeholder="এখানে লিখুন..."></p></section>`;
+        if (type === 'timeline') html = `<section class="editable-section">${secCtrl}<h2 class="section-title"><span class="section-icon">${ICONS.edu}</span><span class="ed" contenteditable="true">Timeline</span></h2><div class="timeline">${mkTimeline('','','','')}</div><button class="add-row-btn no-print btn-add-timeline" contenteditable="false">+ Add</button></section>`;
+        if (type === 'cards') html = `<section class="editable-section">${secCtrl}<h2 class="section-title"><span class="section-icon">${ICONS.code}</span><span class="ed" contenteditable="true">Projects</span></h2><div class="project-list">${mkProject('','')}</div><button class="add-row-btn no-print btn-add-project" contenteditable="false">+ Add</button></section>`;
+        if (type === 'skills') html = `<section class="editable-section">${secCtrl}<h2 class="section-title"><span class="section-icon">${ICONS.skill}</span><span class="ed" contenteditable="true">Skills</span></h2><div class="skills-grid">${mkSkillCard('Category',['',''])}</div><button class="add-row-btn no-print btn-add-skillcard" contenteditable="false">+ Add Category</button></section>`;
+        if (decl) decl.insertAdjacentHTML('beforebegin', html); else main.insertAdjacentHTML('beforeend', html);
+      }
+      saveCurrentDoc(true);
+    }
+
+    root.addEventListener('click', e => {
+      const t = e.target;
+      if (t.classList.contains('btn-del-item')) t.closest('.editable-item').remove();
+      else if (t.classList.contains('btn-del-section')) t.closest('.editable-section').remove();
+      else if (t.classList.contains('btn-up')) { const s = t.closest('.editable-section'); if (s.previousElementSibling?.classList.contains('editable-section')) s.parentNode.insertBefore(s, s.previousElementSibling); }
+      else if (t.classList.contains('btn-down')) { const s = t.closest('.editable-section'); if (s.nextElementSibling?.classList.contains('editable-section')) s.parentNode.insertBefore(s.nextElementSibling, s); }
+      else if (t.classList.contains('btn-del-pill')) t.closest('.skill-pill').remove();
+      else if (t.classList.contains('btn-add-pill')) t.previousElementSibling.insertAdjacentHTML('beforeend', mkPill(''));
+      else if (t.classList.contains('btn-add-timeline')) t.previousElementSibling.insertAdjacentHTML('beforeend', mkTimeline('','','',''));
+      else if (t.classList.contains('btn-add-project')) t.previousElementSibling.insertAdjacentHTML('beforeend', mkProject('',''));
+      else if (t.classList.contains('btn-add-skillcard')) t.previousElementSibling.insertAdjacentHTML('beforeend', mkSkillCard('Category',['']));
+      else if (t.classList.contains('btn-add-contact')) t.previousElementSibling.insertAdjacentHTML('beforeend', mkContact(ICONS.link,'','লিংক / যোগাযোগ'));
+      else if (t.classList.contains('btn-add-info')) t.previousElementSibling.insertAdjacentHTML('beforeend', mkInfo('Field','','তথ্য'));
+      else if (t.classList.contains('btn-add-lang')) t.previousElementSibling.insertAdjacentHTML('beforeend', mkLang('Language','Level',70));
+      else if (t.classList.contains('btn-add-soft')) t.previousElementSibling.insertAdjacentHTML('beforeend', mkSoft(''));
+      else return;
+      saveCurrentDoc(true);
+    });
+
+    // Photo Upload
+    document.getElementById('photoInput').addEventListener('change', e => {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        currentPhotoSrc = ev.target.result;
+        document.querySelectorAll('.cv-photo').forEach(img => img.src = currentPhotoSrc);
+        saveCurrentDoc(true);
+      };
+      r.readAsDataURL(f);
+    });
+
+    // Signature Drawing & Upload (BG Remove)
+    const sigCv = document.getElementById('sigCanvas');
+    const sigCtx = sigCv.getContext('2d');
+    let sigDraw = false;
+    const sigPos = e => {
+      const r = sigCv.getBoundingClientRect();
+      const p = e.touches ? e.touches[0] : e;
+      return { x: ((p.clientX - r.left)/r.width)*sigCv.width, y: ((p.clientY - r.top)/r.height)*sigCv.height };
+    };
+    sigCv.addEventListener('pointerdown', e => { sigDraw=true; const p=sigPos(e); sigCtx.beginPath(); sigCtx.moveTo(p.x,p.y); sigCtx.lineWidth=2.5; sigCtx.lineCap='round'; sigCtx.strokeStyle='#0F172A'; });
+    sigCv.addEventListener('pointermove', e => { if(!sigDraw) return; const p=sigPos(e); sigCtx.lineTo(p.x,p.y); sigCtx.stroke(); });
+    window.addEventListener('pointerup', () => sigDraw=false);
+    const clearSigCanvas = () => sigCtx.clearRect(0,0,sigCv.width,sigCv.height);
+    const setSigSrc = src => {
+      currentSigSrc = src;
+      document.querySelectorAll('.sig-img').forEach(img => { img.src = src; img.classList.toggle('visible', !!src); });
+      saveCurrentDoc(true);
+    };
+    const applyDrawnSig = () => { setSigSrc(sigCv.toDataURL('image/png')); closeModal('sigModal'); showToast('Signature added!'); };
+    const removeSig = () => { setSigSrc(''); closeModal('sigModal'); showToast('Signature removed'); };
+    function handleSigUpload(file, removeBg) {
+      const r = new FileReader();
+      r.onload = ev => {
+        if (!removeBg) { setSigSrc(ev.target.result); closeModal('sigModal'); return; }
+        const img = new Image();
+        img.onload = () => {
+          const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+          const ctx = c.getContext('2d'); ctx.drawImage(img, 0, 0);
+          const id = ctx.getImageData(0, 0, c.width, c.height); const d = id.data;
+          for (let i=0;i<d.length;i+=4){ if (d[i]>200 && d[i+1]>200 && d[i+2]>200) d[i+3]=0; }
+          ctx.putImageData(id, 0, 0);
+          setSigSrc(c.toDataURL('image/png')); closeModal('sigModal'); showToast('Signature BG removed!');
+        };
+        img.src = ev.target.result;
+      };
+      r.readAsDataURL(file);
+    }
+    document.getElementById('sigUploadBg').addEventListener('change', e => e.target.files[0] && handleSigUpload(e.target.files[0], true));
+    document.getElementById('sigUploadRaw').addEventListener('change', e => e.target.files[0] && handleSigUpload(e.target.files[0], false));
+
+    // State, Undo/Redo, Save, Draft
+    function getStateObject() {
+      const c = root.cloneNode(true);
+      c.querySelectorAll('canvas.freehand-layer').forEach(x => x.remove());
+      c.querySelectorAll('.fx-item.sel,.cv-object-selected').forEach(x => x.classList.remove('sel','cv-object-selected'));
+      c.querySelectorAll('.cv-canvas-object').forEach(x=>{x.removeAttribute('data-bounded-move-ready');x.removeAttribute('data-move-ready');x.querySelectorAll('.cv-object-resize').forEach(h=>h.remove());});
+      return { html: c.innerHTML, format: root.className, bodyClass: document.body.className, rootStyle: document.documentElement.style.cssText, bodyStyle: document.body.style.cssText, photoSrc: currentPhotoSrc, sigSrc: currentSigSrc };
+    }
+    function restoreStateObject(st) {
+      root.innerHTML = st.html; root.className = st.format || 'fmt-sidebar';
+      root.querySelectorAll('.cv-canvas-object').forEach(x=>{x.removeAttribute('data-bounded-move-ready');x.removeAttribute('data-move-ready');x.querySelectorAll('.cv-object-resize').forEach(h=>h.remove());});
+      if(typeof selectedCanvasObject!=='undefined')selectedCanvasObject=null;
+      const keep = /^(theme-|photo-|hide-photo|single-page|page-letter)/;
+      [...document.body.classList].forEach(c => { if (keep.test(c)) document.body.classList.remove(c); });
+      (st.bodyClass || '').split(/\s+/).filter(c => keep.test(c)).forEach(c => document.body.classList.add(c));
+      document.documentElement.style.cssText = st.rootStyle || ''; document.body.style.cssText = st.bodyStyle || '';
+      const pb = document.getElementById('pageToggleBtn'); if (pb) pb.textContent = document.body.classList.contains('single-page') ? '1 Page' : '2 Pages';
+      if (st.photoSrc) { currentPhotoSrc = st.photoSrc; document.querySelectorAll('.cv-photo').forEach(i => i.src = currentPhotoSrc); }
+      if (st.sigSrc !== undefined) { currentSigSrc = st.sigSrc; document.querySelectorAll('.sig-img').forEach(i => { i.src = currentSigSrc; i.classList.toggle('visible', !!currentSigSrc); }); }
+      ensureBloodGroupRow();
+      initFreehandLayers();
+    }
+    function pushHistory() {
+      if (isRestoring) return;
+      const snap = JSON.stringify(getStateObject());
+      if (historyIdx >= 0 && historyStack[historyIdx] === snap) return;
+      historyStack = historyStack.slice(0, historyIdx + 1); historyStack.push(snap);
+      if (historyStack.length > 35) historyStack.shift(); else historyIdx++;
+      document.getElementById('undoBtn').disabled = historyIdx <= 0;
+      document.getElementById('redoBtn').disabled = historyIdx >= historyStack.length - 1;
+    }
+    function undo() { if (historyIdx <= 0) return; isRestoring = true; historyIdx--; restoreStateObject(JSON.parse(historyStack[historyIdx])); isRestoring = false; }
+    function redo() { if (historyIdx >= historyStack.length - 1) return; isRestoring = true; historyIdx++; restoreStateObject(JSON.parse(historyStack[historyIdx])); isRestoring = false; }
+    function saveCurrentDoc(silent) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(getStateObject())); pushHistory(); if (!silent) showToast('Saved!'); } catch (e) {}
+    }
+    function saveAsNewDoc() {
+      const n = prompt('Document name:'); if (!n) return;
+      document.getElementById('activeDocName').textContent = n;
+      saveCurrentDoc(false);
+    }
+    function saveDraft() { localStorage.setItem(DRAFT_KEY, JSON.stringify(getStateObject())); showToast('Draft saved!'); }
+    function openDraft() {
+      const d = localStorage.getItem(DRAFT_KEY); if (!d) return showToast('No draft found');
+      restoreStateObject(JSON.parse(d)); showToast('Draft loaded!');
+    }
+    root.addEventListener('input', () => { if (!autoSaveEnabled) return; clearTimeout(window._st); window._st = setTimeout(() => saveCurrentDoc(true), 450); });
+
+    // Exports
+    function exportWord() {
+      const clone = root.cloneNode(true);
+      clone.querySelectorAll('.no-print').forEach(el => el.remove());
+      const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>CV</title>
+<style>
+.cv-text-selected{position:relative!important;outline:1px dashed #2563eb!important;outline-offset:2px;cursor:move!important;touch-action:none;}
+.cv-text-resize{position:absolute;right:-9px;bottom:-9px;width:18px;height:18px;border-radius:50%;background:#2563eb;color:#fff;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font:12px Arial;z-index:80;cursor:nwse-resize;user-select:none;}
+@media print{.cv-text-selected{outline:none!important}.cv-text-resize{display:none!important}}
+@media screen and (max-width:700px){.image-edit-panel{max-height:98vh;padding:8px}.image-edit-tools{gap:5px}.image-edit-tools .tb-btn{font-size:10px;padding:6px}.image-edit-stage{max-height:58vh}}
+</style>
+</head><body>${clone.innerHTML}</body></html>`;
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff', html], { type: 'application/msword' })); a.download = 'CV.doc'; a.click();
+      showToast('Word (.doc) downloaded');
+    }
+    function exportImage(ext) {
+      if (typeof html2canvas === 'undefined') return showToast('Image library loading...');
+      [...document.querySelectorAll('.page')].filter(p => p.offsetParent).forEach((page, i) => {
+        html2canvas(page, { scale: 2, useCORS: true, ignoreElements: el => el.classList && el.classList.contains('no-print') }).then(cv => {
+          const a = document.createElement('a'); a.download = 'CV-' + (i + 1) + '.' + ext;
+          a.href = cv.toDataURL(ext === 'jpg' ? 'image/jpeg' : 'image/png', 0.95); a.click();
+          showToast(ext.toUpperCase() + ' downloaded');
+        });
+      });
+    }
+    function exportJSON() {
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(getStateObject())], { type: 'application/json' })); a.download = 'cv-backup.json'; a.click();
+    }
+    function bindImportJson() {
+      const inp = document.getElementById('importJsonInput');
+      if (!inp || inp.dataset.bound === '1') return;
+      inp.dataset.bound = '1';
+      inp.addEventListener('change', e => {
+        const f = e.target.files[0]; if (!f) return;
+        const r = new FileReader(); r.onload = ev => { try { restoreStateObject(JSON.parse(ev.target.result)); showToast('Backup opened'); } catch (err) { showToast('Invalid JSON'); } }; r.readAsText(f);
+      });
+    }
+    bindImportJson();
+
+    // ===== 180+ MASTER PRO HUB FUNCTIONS =====
+    function toggleWatermark() {
+      const existing = document.querySelector('.cv-watermark');
+      if (existing) { existing.remove(); showToast('Watermark OFF'); return; }
+      const txt = prompt('Watermark text:', 'DRAFT / CONFIDENTIAL');
+      if (!txt) return;
+      document.querySelectorAll('.page').forEach(p => p.insertAdjacentHTML('afterbegin', `<div class="cv-watermark">${txt}</div>`));
+      showToast('Watermark ON');
+    }
+    function togglePageSize() {
+      const isLetter = document.body.classList.toggle('page-letter');
+      showToast('Page Size: ' + (isLetter ? 'Letter' : 'A4'));
+    }
+    function exportTXT() {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([root.innerText || ''], { type: 'text/plain;charset=utf-8' }));
+      a.download = 'CV.txt'; a.click(); showToast('TXT exported');
+    }
+    const importTxtEl = document.getElementById('importTxtInput');
+    if (importTxtEl) {
+      importTxtEl.addEventListener('change', e => {
+        const f = e.target.files[0]; if (!f) return;
+        const r = new FileReader(); r.onload = ev => {
+          const target = document.querySelector('.summary-text');
+          if (target) { target.textContent = ev.target.result.slice(0, 600); saveCurrentDoc(true); showToast('TXT imported into summary'); }
+        }; r.readAsText(f);
+      });
+    }
+
+    function generateAISummary() {
+      const role = document.getElementById('aiRoleInput').value.trim() || 'Business Studies Student';
+      document.getElementById('aiOutput').value = `Dedicated and motivated ${role} with strong computer office skills, digital marketing knowledge, and a proactive mindset. Experienced in teamwork, problem-solving, and delivering clean, organized results in professional environments.`;
+    }
+    function generateAIObjective() {
+      const role = document.getElementById('aiRoleInput').value.trim() || 'entry-level professional';
+      document.getElementById('aiOutput').value = `Seeking a growth-oriented opportunity as a ${role} where I can apply my technical skills, creativity, and dedication to add measurable value while continuously learning.`;
+    }
+    function insertAIText(type) {
+      const txt = document.getElementById('aiOutput').value.trim();
+      if (!txt) return showToast('Generate text first');
+      const boxes = document.querySelectorAll('.summary-text');
+      const target = type === 'objective' ? boxes[0] : (boxes[1] || boxes[0]);
+      if (target) { target.textContent = txt; saveCurrentDoc(true); closeModal('aiModal'); showToast('Inserted!'); }
+    }
+    function downloadCoverLetter() {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([document.getElementById('coverText').value], { type: 'text/plain' }));
+      a.download = 'Cover-Letter.txt'; a.click(); showToast('Cover Letter downloaded');
+    }
+
+    const JT_KEY = 'cv_master_job_tracker_v1';
+    function renderJobTracker() {
+      const list = JSON.parse(localStorage.getItem(JT_KEY) || '[]');
+      document.getElementById('jtList').innerHTML = list.map((j,i) => `<div style="display:flex;justify-content:space-between;background:var(--ui-bg);padding:6px 10px;border-radius:6px;border:1px solid var(--ui-border);"><span><b>${j.c}</b> — ${j.r} (${j.s})</span><button class="tb-btn danger" style="padding:2px 6px;" onclick="delJobTrack(${i})">&times;</button></div>`).join('') || '<span class="tb-label">No applications tracked yet.</span>';
+    }
+    function addJobTrack() {
+      const c = document.getElementById('jtCompany').value.trim(), r = document.getElementById('jtRole').value.trim(), s = document.getElementById('jtStatus').value;
+      if (!c) return showToast('Enter company name');
+      const list = JSON.parse(localStorage.getItem(JT_KEY) || '[]'); list.unshift({ c, r, s });
+      localStorage.setItem(JT_KEY, JSON.stringify(list)); renderJobTracker();
+      document.getElementById('jtCompany').value = ''; document.getElementById('jtRole').value = '';
+    }
+    function delJobTrack(i) {
+      const list = JSON.parse(localStorage.getItem(JT_KEY) || '[]'); list.splice(i,1);
+      localStorage.setItem(JT_KEY, JSON.stringify(list)); renderJobTracker();
+    }
+
+    const MY_CVS_KEY = 'cv_master_my_cvs_v1';
+    function renderMyCvs() {
+      const map = JSON.parse(localStorage.getItem(MY_CVS_KEY) || '{}');
+      const keys = Object.keys(map);
+      document.getElementById('myCvsList').innerHTML = keys.map(k => `<div style="display:flex;justify-content:space-between;align-items:center;background:var(--ui-bg);padding:6px 10px;border-radius:6px;border:1px solid var(--ui-border);"><span>${k}</span><span style="display:flex;gap:5px;"><button class="tb-btn primary" style="padding:2px 7px;" onclick="loadNamedCV('${k.replace(/'/g,"\\'")}')">Open</button><button class="tb-btn danger" style="padding:2px 6px;" onclick="delNamedCV('${k.replace(/'/g,"\\'")}')">&times;</button></span></div>`).join('') || '<span class="tb-label">No saved CVs yet.</span>';
+    }
+    function saveNamedCV() {
+      const n = document.getElementById('newCvTitle').value.trim(); if (!n) return showToast('Enter CV name');
+      const map = JSON.parse(localStorage.getItem(MY_CVS_KEY) || '{}'); map[n] = getStateObject();
+      localStorage.setItem(MY_CVS_KEY, JSON.stringify(map)); document.getElementById('newCvTitle').value = ''; renderMyCvs(); showToast('Saved to My CVs!');
+    }
+    function loadNamedCV(n) { const map = JSON.parse(localStorage.getItem(MY_CVS_KEY) || '{}'); if (map[n]) { restoreStateObject(map[n]); closeModal('myCvsModal'); showToast('Loaded: ' + n); } }
+    function delNamedCV(n) { const map = JSON.parse(localStorage.getItem(MY_CVS_KEY) || '{}'); delete map[n]; localStorage.setItem(MY_CVS_KEY, JSON.stringify(map)); renderMyCvs(); }
+
+    renderJobTracker(); renderMyCvs();
+
+    function checkATS() {
+      const txt = root.innerText || '';
+      let score = 40;
+      if (/\d{11}/.test(txt)) score += 15;
+      if (/@/.test(txt)) score += 15;
+      if (/education|শিক্ষা/i.test(txt)) score += 15;
+      if (/skill|দক্ষতা/i.test(txt)) score += 15;
+      showToast('ATS Score: ' + score + '/100');
+    }
+
+    // Freehand Layer
+    function initFreehandLayers() {
+      document.querySelectorAll('.page').forEach((page, idx) => {
+        let cv = page.querySelector('canvas.freehand-layer');
+        if (!cv) {
+          cv = document.createElement('canvas'); cv.className = 'freehand-layer no-print'; cv.dataset.page = String(idx + 1);
+          page.appendChild(cv);
+        }
+        const rect = page.getBoundingClientRect();
+        const w = Math.max(1, Math.round(rect.width || page.clientWidth || 794));
+        const h = Math.max(1, Math.round(rect.height || page.clientHeight || 1123));
+        if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+        if (!cv.dataset.loaded) {
+          cv.dataset.loaded = '1';
+          try { const sv = JSON.parse(localStorage.getItem(KEY_FREEHAND) || '{}')[cv.dataset.page];
+            if (sv) { const im = new Image(); im.onload = () => cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); im.src = sv; } } catch (e) {}
+        }
+        if (cv.dataset.bound !== '1') {
+          cv.dataset.bound = '1';
+          const gp = e => {
+            const r = cv.getBoundingClientRect();
+            const pt = e.touches && e.touches[0] ? e.touches[0] : e;
+            return { x: ((pt.clientX - r.left) / r.width) * cv.width, y: ((pt.clientY - r.top) / r.height) * cv.height };
+          };
+          const start = e => {
+            if (!fhEnabled) return; e.preventDefault(); fhActiveCanvas = cv; fhDrawing = true;
+            fhHistory.push({ page: cv.dataset.page, data: cv.toDataURL('image/png') });
+            if (fhHistory.length > 25) fhHistory.shift();
+            cv._lastPt = gp(e);
+          };
+          const move = e => {
+            if (!fhDrawing || fhActiveCanvas !== cv) return; e.preventDefault();
+            const ctx = cv.getContext('2d'), p = gp(e);
+            ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+            if (fhTool === 'eraser') { ctx.globalCompositeOperation = 'destination-out'; ctx.lineWidth = fhSize * 3; }
+            else if (fhTool === 'marker') { ctx.strokeStyle = fhColor; ctx.globalAlpha = 0.35; ctx.lineWidth = fhSize * 4; }
+            else { ctx.strokeStyle = fhColor; ctx.globalAlpha = 1; ctx.lineWidth = fhSize; }
+            ctx.beginPath(); ctx.moveTo(cv._lastPt.x, cv._lastPt.y); ctx.lineTo(p.x, p.y); ctx.stroke(); ctx.restore();
+            cv._lastPt = p;
+          };
+          const end = () => { if (fhDrawing && fhActiveCanvas === cv) { fhDrawing = false; fhActiveCanvas = null; saveFreehandLayers(); } };
+          cv.addEventListener('pointerdown', start); cv.addEventListener('pointermove', move); window.addEventListener('pointerup', end);
+        }
+      });
+    }
+    function toggleFreehand() {
+      fhEnabled = !fhEnabled;
+      document.body.classList.toggle('freehand-active', fhEnabled);
+      document.getElementById('freehandBtn').classList.toggle('active', fhEnabled);
+      initFreehandLayers();
+      showToast(fhEnabled ? 'Freehand ON' : 'Freehand OFF');
+    }
+    function setFreehandTool(t) {
+      fhTool = t;
+      document.getElementById('fhPenBtn').classList.toggle('primary', t === 'pen');
+      document.getElementById('fhMarkerBtn').classList.toggle('primary', t === 'marker');
+      document.getElementById('fhEraserBtn').classList.toggle('primary', t === 'eraser');
+    }
+    function undoFreehand() {
+      const last = fhHistory.pop(); if (!last) return;
+      const cv = document.querySelector(`canvas.freehand-layer[data-page="${last.page}"]`); if (!cv) return;
+      const img = new Image(); img.onload = () => { const ctx = cv.getContext('2d'); ctx.clearRect(0,0,cv.width,cv.height); ctx.drawImage(img,0,0,cv.width,cv.height); saveFreehandLayers(); }; img.src = last.data;
+    }
+    function clearFreehand() { document.querySelectorAll('canvas.freehand-layer').forEach(cv => cv.getContext('2d').clearRect(0,0,cv.width,cv.height)); fhHistory = []; saveFreehandLayers(); }
+    function saveFreehandLayers() {
+      const data = {}; document.querySelectorAll('canvas.freehand-layer').forEach(cv => data[cv.dataset.page] = cv.toDataURL('image/png'));
+      try { localStorage.setItem(KEY_FREEHAND, JSON.stringify(data)); } catch (e) {}
+    }
+
+
+    // ===== Added: text colors/fonts, design vars, free images, missing buttons =====
+    let lastRange = null, lastEd = null, fxSel = null, fxMode = null, fxS = null;
+    document.addEventListener('selectionchange', () => {
+      const s = window.getSelection();
+      if (s.rangeCount && !s.isCollapsed && root.contains(s.anchorNode)) lastRange = s.getRangeAt(0).cloneRange();
+    });
+    root.addEventListener('focusin', e => { const t = e.target.closest && e.target.closest('.ed'); if (t) lastEd = t; });
+    function selStyle(prop, val) {
+      if (lastRange && !lastRange.collapsed && root.contains(lastRange.commonAncestorContainer)) {
+        const sp = document.createElement('span'); sp.style[prop] = val;
+        sp.appendChild(lastRange.extractContents()); lastRange.insertNode(sp);
+        window.getSelection().removeAllRanges(); lastRange = null;
+      } else if (lastEd && root.contains(lastEd)) { lastEd.style[prop] = val; }
+      else return showToast('আগে কোনো লেখা সিলেক্ট করুন');
+      saveCurrentDoc(true);
+    }
+    function setVar(n, v) { document.body.style.setProperty(n, v); saveCurrentDoc(true); }
+    function setSideColor(v) { document.body.style.setProperty('--primary', v); document.body.style.setProperty('--primary-deep', v); saveCurrentDoc(true); }
+    function setAccentAll(v) { ['--accent', '--cyan', '--cyan-light'].forEach(n => document.body.style.setProperty(n, v)); saveCurrentDoc(true); }
+    function resetDesign() { document.documentElement.style.cssText = ''; document.body.style.cssText = ''; setTheme(''); showToast('Design reset'); }
+    function togglePages() {
+      setPageMode(document.body.classList.contains('single-page') ? 'multi' : 'single');
+    }
+    function cyclePhotoShape() {
+      const b = document.body.classList;
+      if (b.contains('photo-rounded')) { b.remove('photo-rounded'); b.add('photo-square'); }
+      else if (b.contains('photo-square')) b.remove('photo-square');
+      else b.add('photo-rounded');
+      saveCurrentDoc(true);
+    }
+    function selectFx(el) {
+      document.querySelectorAll('.fx-item.sel').forEach(x => { if (x !== el) x.classList.remove('sel'); });
+      fxSel = el; if (el) el.classList.add('sel');
+    }
+    function addFx(src, ratio) {
+      const page = document.querySelector('#page-1') || document.querySelector('.page');
+      if (!page) return showToast('No page found');
+      const w = 110, h = Math.round(w / ratio), d = document.createElement('div');
+      d.className = 'fx-item sel'; d.contentEditable = 'false'; d.dataset.ratio = ratio;
+      d.style.cssText = `left:${Math.round((page.clientWidth - w) / 2)}px;top:${Math.max(0, Math.min(120, page.clientHeight - h))}px;width:${w}px;height:${h}px`;
+      d.innerHTML = `<img src="${src}" alt=""><span class="fx-x no-print">&times;</span><span class="fx-h no-print">&#8600;</span>`;
+      page.appendChild(d); selectFx(d); saveCurrentDoc(true);
+      showToast('যোগ হয়েছে: টেনে সরান, ↘ দিয়ে সাইজ');
+    }
+    document.getElementById('fxInput').addEventListener('change', e => {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        const im = new Image();
+        im.onload = () => {
+          const m = Math.min(1, 700 / Math.max(im.width, im.height));
+          const c = document.createElement('canvas'); c.width = Math.round(im.width * m); c.height = Math.round(im.height * m);
+          c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+          addFx(f.type === 'image/jpeg' ? c.toDataURL('image/jpeg', 0.9) : c.toDataURL('image/png'), im.width / im.height);
+        };
+        im.src = ev.target.result;
+      };
+      r.readAsDataURL(f); e.target.value = '';
+    });
+    root.addEventListener('pointerdown', e => {
+      const it = e.target.closest('.fx-item');
+      if (!it) { selectFx(null); return; }
+      if (e.target.classList.contains('fx-x')) { it.remove(); fxSel = null; saveCurrentDoc(true); return; }
+      e.preventDefault(); selectFx(it);
+      fxMode = e.target.classList.contains('fx-h') ? 'rs' : 'mv';
+      fxS = { x: e.clientX, y: e.clientY, l: it.offsetLeft, t: it.offsetTop, w: it.offsetWidth, h: it.offsetHeight };
+      it.setPointerCapture(e.pointerId);
+    });
+    root.addEventListener('pointermove', e => {
+      if (!fxMode || !fxSel) return;
+      const dx = e.clientX - fxS.x, dy = e.clientY - fxS.y, pg = fxSel.parentElement;
+      if (fxMode === 'mv') {
+        fxSel.style.left = Math.max(0, Math.min(pg.clientWidth - fxS.w, fxS.l + dx)) + 'px';
+        fxSel.style.top = Math.max(0, Math.min(pg.clientHeight - fxS.h, fxS.t + dy)) + 'px';
+      } else {
+        const left = parseFloat(fxSel.style.left)||fxS.l, top = parseFloat(fxSel.style.top)||fxS.t;
+        const maxW = Math.max(24, Math.min(pg.clientWidth-left, (pg.clientHeight-top)*(+fxSel.dataset.ratio||1)));
+        const nw = Math.max(24, Math.min(maxW, fxS.w + dx));
+        fxSel.style.width = nw + 'px'; fxSel.style.height = Math.min(pg.clientHeight-top, nw / (+fxSel.dataset.ratio || 1)) + 'px';
+      }
+    });
+    const fxEnd = () => { if (fxMode) { fxMode = null; saveCurrentDoc(true); } };
+    root.addEventListener('pointerup', fxEnd); root.addEventListener('pointercancel', fxEnd);
+    document.addEventListener('keydown', e => {
+      const a = document.activeElement;
+      if (fxSel && e.key === 'Delete' && !(a && (a.isContentEditable || /INPUT|TEXTAREA|SELECT/.test(a.tagName)))) { fxSel.remove(); fxSel = null; saveCurrentDoc(true); }
+    });
+
+
+    // ===== MULTI-PAGE CV CANVAS =====
+    let activeCvPage = null, layoutDrag = null;
+    function getCvPages(){ return [...root.querySelectorAll(':scope > .page')]; }
+    function refreshPageManager(){
+      const pages=getCvPages(), label=document.getElementById('pageCountLabel');
+      if(label) label.textContent=pages.length+' page'+(pages.length===1?'':'s');
+      const one=document.body.classList.contains('single-page');
+      document.getElementById('singleModeBtn')?.classList.toggle('active',one);
+      document.getElementById('multiModeBtn')?.classList.toggle('active',!one);
+      pages.forEach((p,i)=>{ p.dataset.pageNumber=i+1; });
+    }
+    function mergePagesIntoOne(){
+      if(root.querySelector('[data-merge-placeholder="yes"]')) unmergePages();
+      const pages=getCvPages(); if(pages.length<2) return;
+      const first=pages[0]; let mergeIndex=0;
+      pages.slice(1).forEach(pg=>{
+        ['.sidebar','.main'].forEach(sel=>{
+          const src=pg.querySelector(sel), dst=first.querySelector(sel);
+          if(!src||!dst) return;
+          [...src.children].forEach(node=>{
+            const key='cvmerge-'+(++mergeIndex);
+            const back=document.createElement('span'); back.hidden=true; back.dataset.mergePlaceholder='yes'; back.dataset.mergeKey=key;
+            src.insertBefore(back,node); node.dataset.mergeKey=key; node.dataset.mergeOrigin='true'; dst.appendChild(node);
+          });
+        });
+        pg.dataset.mergedSource='true'; pg.style.display='none';
+      });
+      first.classList.add('single-combined'); first.style.height='auto'; first.style.minHeight='297mm';
+      requestAnimationFrame(()=>{ const h=Math.max(first.scrollHeight,first.querySelector('.main')?.scrollHeight||0,first.querySelector('.sidebar')?.scrollHeight||0); const available=first.clientHeight||1122; const scale=Math.min(1,available/Math.max(h,available)); first.style.zoom=String(Math.max(.48,scale)); if(scale<.55) showToast('কনটেন্ট বেশি, এক পাতায় ফিট করতে লেখা ছোট হয়েছে'); });
+    }
+    function unmergePages(){
+      root.querySelectorAll('[data-merge-placeholder="yes"]').forEach(back=>{
+        const node=root.querySelector('[data-merge-key="'+back.dataset.mergeKey+'"]');
+        if(node){back.parentNode.insertBefore(node,back);node.removeAttribute('data-merge-key');node.removeAttribute('data-merge-origin');}
+        back.remove();
+      });
+      const pages=getCvPages(); pages.slice(1).forEach(pg=>{pg.style.removeProperty('display');pg.removeAttribute('data-merged-source');});
+      pages[0]?.classList.remove('single-combined'); pages[0]?.style.removeProperty('height'); pages[0]?.style.removeProperty('min-height'); pages[0]?.style.removeProperty('zoom');
+    }
+    function setPageMode(mode){
+      const single=mode==='single';
+      if(single) mergePagesIntoOne(); else unmergePages();
+      document.body.classList.toggle('single-page',single);
+      document.getElementById('pageToggleBtn').textContent=single?'Single Page':'Multiple Pages';
+      refreshPageManager(); attachLayoutHandles(); saveCurrentDoc(true);
+      showToast(single?'সব পৃষ্ঠার কনটেন্ট এক পৃষ্ঠায় একত্র হয়েছে':'আবার আলাদা পৃষ্ঠায় সাজানো হয়েছে');
+    }
+    function addCvPage(){
+      const n=getCvPages().length+1;
+      const page=document.createElement('div');
+      page.className='page'; page.id='page-'+n;
+      page.style.cssText='display:block;grid-template-columns:1fr;padding:18mm;';
+      page.innerHTML=`<main class="main" style="padding:0;min-height:250mm;">
+        <section class="editable-section"><h2 class="section-title"><span class="ed" contenteditable="true">New Section</span></h2>
+        <div class="summary-text ed" contenteditable="true" data-placeholder="এখানে লিখুন / Start typing..."></div></section>
+        <div class="canvas-hint no-print">Page ${n}</div></main>`;
+      root.appendChild(page); activeCvPage=page; initFreehandLayers(); refreshPageManager();
+      setPageMode('multi'); saveCurrentDoc(true); page.scrollIntoView({behavior:'smooth',block:'start'});
+      showToast('Page '+n+' added');
+    }
+    function removeCvPage(){
+      const pages=getCvPages();
+      if(pages.length<=1) return showToast('At least one page is required');
+      pages[pages.length-1].remove(); refreshPageManager(); initFreehandLayers(); saveCurrentDoc(true);
+      showToast('Last page removed');
+    }
+    function selectCvPage(page){
+      if(!page || !page.classList.contains('page')) return;
+      activeCvPage=page;
+      root.querySelectorAll('.page').forEach(p=>p.style.boxShadow=p===page?'0 0 0 2px #3b82f6,0 15px 35px rgba(15,23,42,.18)':'');
+    }
+    function attachLayoutHandles(){
+      root.querySelectorAll('.cv-canvas-object').forEach(makeCanvasObjectMovableOnce);
+      root.querySelectorAll('.editable-section').forEach(sec=>{
+        if(sec.querySelector(':scope > .layout-handle')) return;
+        const h=document.createElement('div'); h.className='layout-handle no-print';
+        h.innerHTML='<button type="button" class="layout-move" title="Drag to move">↕ Move</button><button type="button" class="layout-resize" title="Drag to resize">↘ Size</button>';
+        sec.insertBefore(h,sec.firstChild);
+      });
+    }
+    root.addEventListener('pointerdown',e=>{
+      const page=e.target.closest('.page'); if(page) selectCvPage(page);
+      const handle=e.target.closest('.layout-move,.layout-resize'); if(!handle) return;
+      const sec=handle.closest('.editable-section'); if(!sec) return;
+      e.preventDefault(); e.stopPropagation();
+      root.querySelectorAll('.layout-selected').forEach(x=>x.classList.remove('layout-selected'));
+      sec.classList.add('layout-selected');
+      const r=sec.getBoundingClientRect(), parent=sec.parentElement.getBoundingClientRect();
+      layoutDrag={sec,mode:handle.classList.contains('layout-resize')?'resize':'move',
+        x:e.clientX,y:e.clientY,left:sec.offsetLeft,top:sec.offsetTop,width:r.width,
+        parentWidth:parent.width, parentHeight:parent.height};
+      handle.setPointerCapture?.(e.pointerId);
+    });
+    root.addEventListener('pointermove',e=>{
+      if(!layoutDrag) return;
+      const d=layoutDrag, dx=e.clientX-d.x, dy=e.clientY-d.y;
+      if(d.mode==='move'){
+        d.sec.style.position='relative';
+        const par=d.sec.parentElement, curL=parseFloat(d.sec.style.left)||0, curT=parseFloat(d.sec.style.top)||0;
+        const minL=-(d.sec.offsetLeft||0), maxL=Math.max(minL,par.clientWidth-(d.sec.offsetLeft||0)-d.sec.offsetWidth);
+        const minT=-(d.sec.offsetTop||0), maxT=Math.max(minT,par.clientHeight-(d.sec.offsetTop||0)-d.sec.offsetHeight);
+        d.sec.style.left=Math.max(minL,Math.min(maxL,curL+dx))+'px';
+        d.sec.style.top=Math.max(minT,Math.min(maxT,curT+dy))+'px';
+      } else {
+        d.sec.style.width=Math.max(90,Math.min(d.parentWidth,d.width+dx))+'px';
+      }
+      d.x=e.clientX; d.y=e.clientY;
+    });
+    const finishLayoutDrag=(e)=>{
+      if(!layoutDrag) return;
+      const d=layoutDrag;
+      if(e && d.mode==='move'){
+        const under=document.elementFromPoint(e.clientX,e.clientY);
+        const targetPage=under && under.closest('.page');
+        if(!document.body.classList.contains('single-page') && targetPage && targetPage!==d.sec.closest('.page')){
+          const target=targetPage.querySelector('.main') || targetPage;
+          d.sec.style.left='0px'; d.sec.style.top='0px'; d.sec.style.width=''; target.appendChild(d.sec); activeCvPage=targetPage;
+        } else if(targetPage && targetPage===d.sec.closest('.page')) {
+          const underCol=under.closest('.sidebar,.main');
+          if(underCol && underCol!==d.sec.parentElement){d.sec.style.left='0px';d.sec.style.top='0px';d.sec.style.width='';underCol.appendChild(d.sec);}
+        }
+      }
+      layoutDrag=null; attachLayoutHandles(); refreshPageManager(); saveCurrentDoc(true);
+    };
+    root.addEventListener('pointerup',finishLayoutDrag);
+    root.addEventListener('pointercancel',finishLayoutDrag);
+    root.addEventListener('click',e=>{
+      if(!e.target.closest('.editable-section')) root.querySelectorAll('.layout-selected').forEach(x=>x.classList.remove('layout-selected'));
+    });
+    const originalSaveCurrentDoc=saveCurrentDoc;
+    saveCurrentDoc=function(silent){ attachLayoutHandles(); refreshPageManager(); const r=originalSaveCurrentDoc(silent); if(document.body.classList.contains('single-page'))requestAnimationFrame(autoFitSinglePage); return r; };
+    const originalRestoreStateObject=restoreStateObject;
+    restoreStateObject=function(st){ originalRestoreStateObject(st); attachLayoutHandles(); refreshPageManager(); };
+    const originalLoadTemplate=loadTemplate;
+    loadTemplate=function(key){ originalLoadTemplate(key); attachLayoutHandles(); refreshPageManager(); };
+    const originalAddFx=addFx;
+    addFx=function(src,ratio){
+      const page=activeCvPage && root.contains(activeCvPage) ? activeCvPage : (getCvPages()[0]||null);
+      if(!page) return showToast('No page found');
+      const w=110,h=Math.round(w/ratio),d=document.createElement('div');
+      d.className='fx-item sel'; d.contentEditable='false'; d.dataset.ratio=ratio;
+      d.style.cssText=`left:${Math.round((page.clientWidth-w)/2)}px;top:${Math.max(0,Math.min(120,page.clientHeight-h))}px;width:${w}px;height:${h}px`;
+      d.innerHTML=`<img src="${src}" alt=""><span class="fx-x no-print">&times;</span><span class="fx-h no-print">&#8600;</span>`;
+      page.appendChild(d); selectFx(d); saveCurrentDoc(true); showToast('ছবি নির্বাচিত পেজে যোগ হয়েছে');
+    };
+    // Word-like canvas objects: editable text shapes, charts, crop controls.
+    function activePage(){ return activeCvPage && root.contains(activeCvPage) ? activeCvPage : (getCvPages()[0]||null); }
+    function addCanvasShape(type){
+      const pg=activePage(); if(!pg) return;
+      const el=document.createElement('div'); el.className='cv-canvas-object cv-shape '+type; el.contentEditable='false';
+      const txt=document.createElement('span');txt.className='cv-shape-text';txt.contentEditable='true';txt.textContent='Double-click to type';el.appendChild(txt);el.style.cssText='position:absolute;left:42px;top:90px;width:150px;height:76px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;z-index:18;cursor:move;';
+      el.dataset.shape=type; pg.appendChild(el); makeCanvasObjectMovable(el); el.focus(); saveCurrentDoc(true);
+    }
+    function addCanvasChart(type){
+      const pg=activePage(); if(!pg) return;
+      const d=document.createElement('div'); d.className='cv-canvas-object cv-chart'; d.contentEditable='false';
+      d.style.cssText='position:absolute;left:35px;top:120px;width:250px;height:155px;background:#fff;border:1px solid #94a3b8;border-radius:8px;padding:8px;z-index:18;cursor:move;';
+      const title=document.createElement('div'); title.contentEditable='true'; title.textContent=type.toUpperCase()+' CHART'; title.style.cssText='font-weight:700;font-size:12px;text-align:center;color:#0f172a'; d.appendChild(title);
+      const svg=document.createElementNS('http://www.w3.org/2000/svg','svg'); svg.setAttribute('viewBox','0 0 240 112'); svg.setAttribute('width','100%'); svg.setAttribute('height','112');
+      if(type==='pie'){
+        [['#2563eb',0,0,55],['#14b8a6',55,0,35],['#f59e0b',90,0,10]].forEach(([c,start,_,v])=>{ const circle=document.createElementNS(svg.namespaceURI,'circle'); circle.setAttribute('cx','120');circle.setAttribute('cy','55');circle.setAttribute('r','38');circle.setAttribute('fill','none');circle.setAttribute('stroke',c);circle.setAttribute('stroke-width','18');circle.setAttribute('stroke-dasharray',`${v*2.39} 239`);circle.setAttribute('stroke-dashoffset',String(-start*2.39));circle.setAttribute('transform','rotate(-90 120 55)');svg.appendChild(circle);});
+      } else {
+        const vals=[45,78,58,92,66]; vals.forEach((v,i)=>{ const sh=document.createElementNS(svg.namespaceURI,'rect'); sh.setAttribute('x',String(18+i*43));sh.setAttribute('y',String(100-v));sh.setAttribute('width',type==='line'? '2':'25');sh.setAttribute('height',String(v));sh.setAttribute('fill',type==='area'?'#93c5fd':'#2563eb');svg.appendChild(sh); });
+        if(type==='horizontal'){ vals.forEach((v,i)=>{const sh=document.createElementNS(svg.namespaceURI,'rect');sh.setAttribute('x','18');sh.setAttribute('y',String(8+i*20));sh.setAttribute('width',String(v*1.9));sh.setAttribute('height','12');sh.setAttribute('fill','#0f766e');svg.appendChild(sh);}); }
+        if(type==='radar'){ const poly=document.createElementNS(svg.namespaceURI,'polygon');poly.setAttribute('points','120,8 164,38 148,88 92,88 76,38');poly.setAttribute('fill','#93c5fd');poly.setAttribute('stroke','#2563eb');poly.setAttribute('stroke-width','3');svg.appendChild(poly); }
+        if(type==='line'||type==='area'){ const path=document.createElementNS(svg.namespaceURI,'polyline');path.setAttribute('points','18,55 61,22 104,42 147,8 190,34');path.setAttribute('fill','none');path.setAttribute('stroke','#0f766e');path.setAttribute('stroke-width','3');svg.appendChild(path); }
+      }
+      d.appendChild(svg); pg.appendChild(d); makeCanvasObjectMovable(d); saveCurrentDoc(true);
+    }
+    function makeCanvasObjectMovable(el){
+      if(el.dataset.moveReady==='1') return; el.dataset.moveReady='1';
+      el.addEventListener('pointerdown',e=>{ if(e.target.isContentEditable && e.detail>0 && el.classList.contains('cv-shape')) return; if(e.target.closest('input,button')) return; const r=el.getBoundingClientRect(),p=el.parentElement.getBoundingClientRect(); el._drag={x:e.clientX,y:e.clientY,l:el.offsetLeft,t:el.offsetTop}; el.setPointerCapture?.(e.pointerId); });
+      el.addEventListener('pointermove',e=>{if(!el._drag)return;el.style.left=(el._drag.l+e.clientX-el._drag.x)+'px';el.style.top=(el._drag.t+e.clientY-el._drag.y)+'px';});
+      el.addEventListener('pointerup',()=>{if(el._drag){el._drag=null;saveCurrentDoc(true);}});
+      el.addEventListener('dblclick',()=>{ if(el.classList.contains('cv-shape')){const t=el.querySelector('.cv-shape-text');if(t){t.focus();const r=document.createRange();r.selectNodeContents(t);const q=window.getSelection();q.removeAllRanges();q.addRange(r);}} });
+    }
+    let chartThemeIndex=0;
+    function cycleChartTheme(){
+      const palettes=[['#2563eb','#14b8a6','#f59e0b'],['#7c3aed','#ec4899','#f97316'],['#0f766e','#84cc16','#0ea5e9'],['#334155','#64748b','#cbd5e1']];
+      chartThemeIndex=(chartThemeIndex+1)%palettes.length;
+      root.querySelectorAll('.cv-chart svg').forEach(svg=>{let i=0;svg.querySelectorAll('rect,polyline,polygon,circle').forEach(el=>{el.setAttribute(el.tagName==='polyline'||el.tagName==='polygon'?'stroke':'fill',palettes[chartThemeIndex][i++%3]);});}); saveCurrentDoc(true);
+    }
+    function cycleImageFit(){ if(!fxSel) return showToast('আগে ছবি সিলেক্ট করুন'); const im=fxSel.querySelector('img'); if(!im)return; im.style.objectFit=im.style.objectFit==='cover'?'contain':'cover'; saveCurrentDoc(true); }
+    function cropImageZoom(delta){ if(!fxSel)return showToast('আগে ছবি সিলেক্ট করুন'); const im=fxSel.querySelector('img'); if(!im)return; const z=Math.max(1,Math.min(3,(Number(im.dataset.cropZoom)||1)+delta)); im.dataset.cropZoom=z; im.style.objectFit='cover'; im.style.transform=`scale(${z})`; saveCurrentDoc(true); }
+    function setImageBorder(){ if(!fxSel)return showToast('আগে ছবি সিলেক্ট করুন'); fxSel.style.border=fxSel.style.border?'':'2px solid #2563eb'; fxSel.style.borderRadius=fxSel.style.borderRadius?'':'8px'; saveCurrentDoc(true); }
+    // A double-click on blank section space selects the containing section for moving/resizing.
+    root.addEventListener('dblclick',e=>{ const sec=e.target.closest('.editable-section'); if(sec && !e.target.closest('[contenteditable="true"]')){root.querySelectorAll('.layout-selected').forEach(x=>x.classList.remove('layout-selected'));sec.classList.add('layout-selected');} });
+    root.addEventListener('click',e=>{const obj=e.target.closest('.cv-canvas-object'); if(obj) makeCanvasObjectMovableOnce(obj);});
+    function makeCanvasObjectMovableOnce(el){ if(el.dataset.moveReady)return; el.dataset.moveReady='1'; makeCanvasObjectMovable(el); }
+
+    // Reattach controls after template build and ensure the original two pages are available.
+    attachLayoutHandles(); refreshPageManager();
+
+
+    // ===== Reliability pass: A4 single-page composition, bounded movement, image crop & BG removal =====
+    let imageEditTarget=null, imageEditMode='crop', imageEditOriginal=null, imageEditDisplayScale=1;
+    let cropRect={x:0,y:0,w:0,h:0}, cropDrag=null, bgSampleArmed=false, bgSample=null, bgSamplePoint=null;
+    const imageEditModal=document.getElementById('imageEditModal'), imageEditCanvas=document.getElementById('imageEditCanvas'), imageEditCtx=imageEditCanvas.getContext('2d',{willReadFrequently:true});
+    function selectedImageTarget(){
+      if(fxSel && root.contains(fxSel) && fxSel.querySelector('img')) return {img:fxSel.querySelector('img'),box:fxSel};
+      const im=document.querySelector('#cv-root .cv-photo');
+      if(im) return {img:im,box:im.closest('.photo-ring')};
+      return null;
+    }
+    function openImageEditor(mode){
+      const target=selectedImageTarget(); if(!target) return showToast('আগে একটি ছবি Upload/Select করুন');
+      imageEditTarget=target; imageEditMode=mode; const im=new Image();
+      im.onload=()=>{
+        imageEditOriginal=document.createElement('canvas');
+        const scale=Math.min(1,1000/Math.max(im.naturalWidth,im.naturalHeight));
+        imageEditOriginal.width=Math.max(1,Math.round(im.naturalWidth*scale)); imageEditOriginal.height=Math.max(1,Math.round(im.naturalHeight*scale));
+        imageEditOriginal.getContext('2d').drawImage(im,0,0,imageEditOriginal.width,imageEditOriginal.height);
+        imageEditCanvas.width=imageEditOriginal.width; imageEditCanvas.height=imageEditOriginal.height;
+        imageEditCtx.clearRect(0,0,imageEditCanvas.width,imageEditCanvas.height); imageEditCtx.drawImage(imageEditOriginal,0,0);
+        imageEditModal.classList.add('open'); imageEditModal.setAttribute('aria-hidden','false');
+        document.getElementById('cropTools').style.display=mode==='crop'?'flex':'none'; document.getElementById('bgTools').style.display=mode==='bg'?'flex':'none';
+        document.getElementById('imageEditTitle').textContent=mode==='crop'?'Manual Photo Crop':'Background Remover';
+        if(mode==='crop'){cropAngleBase=null;document.getElementById('imageWrapMode').value=target.box?.dataset.wrapMode||'front';resetCropSelection();document.getElementById('imageEditHint').textContent='ছবির উপর টেনে Crop area নির্বাচন করুন। ৮টি হ্যান্ডেল দিয়ে সাইজ বদলান; Rotate/Flip ও Layout বেছে নিন।';}
+        else {bgSample=null;bgSamplePoint=null;bgSampleArmed=false;setBgMode('manual');resetBgCanvas();document.getElementById('imageEditHint').textContent='Manual বা Auto Remove বেছে নিন।';}
+      };
+      im.onerror=()=>showToast('ছবিটি পড়া যায়নি'); im.src=target.img.src;
+    }
+    function openImageCrop(){openImageEditor('crop')}
+    function openBgRemover(){openImageEditor('bg')}
+    function closeImageEditor(){imageEditModal.classList.remove('open');imageEditModal.setAttribute('aria-hidden','true');imageEditTarget=null;}
+    function getCropRatio(){const v=document.getElementById('cropRatio').value;if(v==='free')return 0;if(v==='circle')return 1;const [a,b]=v.split(':').map(Number);return a/b;}
+    function drawCropOverlay(){
+      imageEditCtx.clearRect(0,0,imageEditCanvas.width,imageEditCanvas.height);imageEditCtx.drawImage(imageEditOriginal,0,0);
+      const r=cropRect; imageEditCtx.save(); imageEditCtx.fillStyle='rgba(2,6,23,.48)'; imageEditCtx.fillRect(0,0,imageEditCanvas.width,imageEditCanvas.height); imageEditCtx.clearRect(r.x,r.y,r.w,r.h); imageEditCtx.drawImage(imageEditOriginal,r.x,r.y,r.w,r.h,r.x,r.y,r.w,r.h);
+      imageEditCtx.strokeStyle='#22d3ee';imageEditCtx.lineWidth=Math.max(2,imageEditCanvas.width/400);imageEditCtx.setLineDash([7,4]);
+      if(document.getElementById('cropRatio').value==='circle'){imageEditCtx.beginPath();imageEditCtx.ellipse(r.x+r.w/2,r.y+r.h/2,r.w/2,r.h/2,0,0,Math.PI*2);imageEditCtx.stroke();}
+      else imageEditCtx.strokeRect(r.x,r.y,r.w,r.h);
+      imageEditCtx.setLineDash([]);const hs=Math.max(7,imageEditCanvas.width/90);[[r.x,r.y],[r.x+r.w/2,r.y],[r.x+r.w,r.y],[r.x+r.w,r.y+r.h/2],[r.x+r.w,r.y+r.h],[r.x+r.w/2,r.y+r.h],[r.x,r.y+r.h],[r.x,r.y+r.h/2]].forEach(([x,y])=>{imageEditCtx.fillStyle='#fff';imageEditCtx.strokeStyle='#0891b2';imageEditCtx.lineWidth=2;imageEditCtx.fillRect(x-hs/2,y-hs/2,hs,hs);imageEditCtx.strokeRect(x-hs/2,y-hs/2,hs,hs);});imageEditCtx.restore();
+    }
+    function resetCropSelection(){if(!imageEditOriginal)return;const w=imageEditOriginal.width,h=imageEditOriginal.height,ratio=getCropRatio();let cw=w,ch=h;if(ratio&&w/h>ratio)cw=h*ratio;else if(ratio)ch=w/ratio;cropRect={x:(w-cw)/2,y:(h-ch)/2,w:cw,h:ch};drawCropOverlay();}
+    document.getElementById('cropRatio').addEventListener('change',resetCropSelection);
+    function canvasPoint(e){const r=imageEditCanvas.getBoundingClientRect();return {x:(e.clientX-r.left)*imageEditCanvas.width/r.width,y:(e.clientY-r.top)*imageEditCanvas.height/r.height};}
+    function cropHandleAt(p){const r=cropRect,rad=Math.max(18,imageEditCanvas.width*.025);const pts={nw:[r.x,r.y],n:[r.x+r.w/2,r.y],ne:[r.x+r.w,r.y],e:[r.x+r.w,r.y+r.h/2],se:[r.x+r.w,r.y+r.h],s:[r.x+r.w/2,r.y+r.h],sw:[r.x,r.y+r.h],w:[r.x,r.y+r.h/2]};for(const [k,v] of Object.entries(pts))if(Math.hypot(p.x-v[0],p.y-v[1])<rad)return k;if(p.x>=r.x&&p.x<=r.x+r.w&&p.y>=r.y&&p.y<=r.y+r.h)return 'move';return 'new';}
+    function clampCrop(){cropRect.x=Math.max(0,Math.min(imageEditCanvas.width-cropRect.w,cropRect.x));cropRect.y=Math.max(0,Math.min(imageEditCanvas.height-cropRect.h,cropRect.y));cropRect.w=Math.max(2,Math.min(imageEditCanvas.width-cropRect.x,cropRect.w));cropRect.h=Math.max(2,Math.min(imageEditCanvas.height-cropRect.y,cropRect.h));}
+    imageEditCanvas.addEventListener('pointerdown',e=>{
+      if(!imageEditOriginal)return;const p=canvasPoint(e);
+      if(imageEditMode==='bg'&&bgSampleArmed){const src=imageEditOriginal.getContext('2d').getImageData(0,0,imageEditOriginal.width,imageEditOriginal.height).data;const x=Math.max(0,Math.min(imageEditCanvas.width-1,Math.floor(p.x))),y=Math.max(0,Math.min(imageEditCanvas.height-1,Math.floor(p.y))),i=(y*imageEditCanvas.width+x)*4;bgSample=[src[i],src[i+1],src[i+2]];bgSamplePoint={x,y};bgSampleArmed=false;document.getElementById('sampleBgBtn').classList.remove('active');document.getElementById('imageEditHint').textContent='রং নির্বাচন হয়েছে। Remove Background চাপুন।';return;}
+      if(imageEditMode==='bg'){bgBrushDrag=true;paintBgBrush(p);imageEditCanvas.setPointerCapture(e.pointerId);return;}
+      if(imageEditMode==='crop'){const action=cropHandleAt(p);cropDrag={action,start:p,rect:{...cropRect}};imageEditCanvas.setPointerCapture(e.pointerId);}
+    });
+    imageEditCanvas.addEventListener('pointermove',e=>{
+      if(imageEditMode==='bg'&&bgBrushDrag){paintBgBrush(canvasPoint(e));return;}
+      if(!cropDrag||imageEditMode!=='crop')return;const p=canvasPoint(e),dx=p.x-cropDrag.start.x,dy=p.y-cropDrag.start.y,base=cropDrag.rect,ratio=getCropRatio();let r={...base};
+      if(cropDrag.action==='new'){let w=Math.abs(dx),h=Math.abs(dy);if(ratio){if(w/Math.max(1,h)>ratio)h=w/ratio;else w=h*ratio;}r={x:dx<0?cropDrag.start.x-w:cropDrag.start.x,y:dy<0?cropDrag.start.y-h:cropDrag.start.y,w,h};}
+      else if(cropDrag.action==='move'){r.x=base.x+dx;r.y=base.y+dy;}
+      else {let left=base.x,top=base.y,right=base.x+base.w,bottom=base.y+base.h;const a=cropDrag.action;if(a.includes('w'))left=Math.min(right-4,base.x+dx);if(a.includes('e'))right=Math.max(left+4,base.x+base.w+dx);if(a.includes('n'))top=Math.min(bottom-4,base.y+dy);if(a.includes('s'))bottom=Math.max(top+4,base.y+base.h+dy);let w=right-left,h=bottom-top;if(ratio){if(a==='n'||a==='s')w=h*ratio;else h=w/ratio;if(a.includes('w'))left=right-w;if(a.includes('n'))top=bottom-h;}r={x:left,y:top,w,h};}
+      cropRect=r;clampCrop();drawCropOverlay();
+    });
+    ['pointerup','pointercancel'].forEach(ev=>imageEditCanvas.addEventListener(ev,()=>{cropDrag=null;bgBrushDrag=false;if(imageEditMode==='bg')document.getElementById('imageEditHint').textContent='Brush edit হয়েছে। প্রয়োজন হলে Reset বা Apply & Save করুন।';}));
+    function rotateCropImage(deg){if(!imageEditOriginal)return;const src=imageEditOriginal,c=document.createElement('canvas'),ctx=c.getContext('2d');c.width=src.height;c.height=src.width;ctx.translate(c.width/2,c.height/2);ctx.rotate(deg*Math.PI/180);ctx.drawImage(src,-src.width/2,-src.height/2);imageEditOriginal=c;imageEditCanvas.width=c.width;imageEditCanvas.height=c.height;resetCropSelection();}
+    let cropAngleBase=null;
+    function renderCropTransform(src,deg,flipX=false,flipY=false){const rad=deg*Math.PI/180,sw=src.width,sh=src.height,bw=Math.abs(sw*Math.cos(rad))+Math.abs(sh*Math.sin(rad)),bh=Math.abs(sw*Math.sin(rad))+Math.abs(sh*Math.cos(rad)),c=document.createElement('canvas'),ctx=c.getContext('2d');c.width=Math.max(1,Math.ceil(bw));c.height=Math.max(1,Math.ceil(bh));ctx.translate(c.width/2,c.height/2);ctx.rotate(rad);ctx.scale(flipX?-1:1,flipY?-1:1);ctx.drawImage(src,-sw/2,-sh/2);imageEditOriginal=c;imageEditCanvas.width=c.width;imageEditCanvas.height=c.height;resetCropSelection();}
+    function transformCropCanvas(deg,flipX=false,flipY=false){if(!imageEditOriginal)return;cropAngleBase=null;renderCropTransform(imageEditOriginal,deg,flipX,flipY);const a=document.getElementById('cropAngle');if(a)a.value='0';}
+    function rotateCropImage(deg){transformCropCanvas(deg,false,false);}
+    function rotateCropToAngle(v){if(!imageEditOriginal)return;if(!cropAngleBase)cropAngleBase=imageEditOriginal;renderCropTransform(cropAngleBase,Number(v),false,false);}
+    function flipCropImage(axis){transformCropCanvas(0,axis==='h',axis==='v');}
+    function applyImageWrapMode(mode){const box=imageEditTarget?.box;if(!box)return;box.dataset.wrapMode=mode;box.style.zIndex=mode==='behind'?'1':mode==='front'?'25':'15';if(mode==='inline'){box.style.position='relative';box.style.float='none';box.style.display='inline-block';box.style.left='';box.style.top='';}else if(mode==='square'||mode==='tight'||mode==='through'){box.style.position='relative';box.style.float='left';box.style.display='block';box.style.margin='4px 10px 6px 0';}else if(mode==='topbottom'){box.style.position='relative';box.style.float='none';box.style.display='block';box.style.margin='8px auto';}else{box.style.position='absolute';box.style.float='none';}saveCurrentDoc(true);}
+    function applyManualCrop(){
+      if(!imageEditTarget||!imageEditOriginal)return;const r=cropRect;if(r.w<4||r.h<4)return showToast('আরও বড় Crop area নির্বাচন করুন');
+      const out=document.createElement('canvas');out.width=Math.max(1,Math.round(r.w));out.height=Math.max(1,Math.round(r.h));const c=out.getContext('2d');
+      const circle=document.getElementById('cropRatio').value==='circle';if(circle){c.beginPath();c.ellipse(out.width/2,out.height/2,out.width/2,out.height/2,0,0,Math.PI*2);c.clip();}
+      c.drawImage(imageEditOriginal,r.x,r.y,r.w,r.h,0,0,out.width,out.height);
+      if(document.getElementById('cropBorder').checked){c.save();c.strokeStyle='#fff';c.lineWidth=Math.max(2,Math.min(out.width,out.height)*.018);if(circle){c.beginPath();c.ellipse(out.width/2,out.height/2,out.width/2-c.lineWidth,out.height/2-c.lineWidth,0,0,Math.PI*2);c.stroke();}else c.strokeRect(c.lineWidth/2,c.lineWidth/2,out.width-c.lineWidth,out.height-c.lineWidth);c.restore();}
+      imageEditTarget.img.src=out.toDataURL('image/png');if(imageEditTarget.box&&imageEditTarget.box.classList.contains('fx-item')){imageEditTarget.box.dataset.ratio=String(out.width/out.height);imageEditTarget.box.style.height=(imageEditTarget.box.offsetWidth/(out.width/out.height))+'px';}
+      saveCurrentDoc(true);closeImageEditor();showToast('Crop applied & saved');
+    }
+    let bgMode='manual',bgBrushMode='erase',bgBrushDrag=false;
+    function setBgBrushMode(mode){bgBrushMode=mode;bgBrushDrag=false;document.getElementById('imageEditHint').textContent=mode==='erase'?'Erase Brush: ব্যাকগ্রাউন্ডের অংশে টেনে মুছুন।':'Restore Brush: ভুল করে মুছে যাওয়া অংশে টেনে ফিরিয়ে আনুন।';}
+    function paintBgBrush(p){const r=Number(document.getElementById('bgBrushSize').value),x=Math.max(0,Math.min(imageEditCanvas.width,p.x)),y=Math.max(0,Math.min(imageEditCanvas.height,p.y));if(bgBrushMode==='erase'){const g=imageEditCtx.createRadialGradient(x,y,Math.max(1,r*.22),x,y,r);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');imageEditCtx.save();imageEditCtx.globalCompositeOperation='destination-out';imageEditCtx.fillStyle=g;imageEditCtx.beginPath();imageEditCtx.arc(x,y,r,0,Math.PI*2);imageEditCtx.fill();imageEditCtx.restore();}else{imageEditCtx.save();imageEditCtx.beginPath();imageEditCtx.arc(x,y,r,0,Math.PI*2);imageEditCtx.clip();imageEditCtx.drawImage(imageEditOriginal,0,0);imageEditCtx.restore();}}
+    function setBgMode(mode){bgMode=mode;document.getElementById('sampleBgBtn').style.display=mode==='manual'?'inline-flex':'none';document.getElementById('imageEditHint').textContent=mode==='auto'?'Edge Color mode: ছবির বাইরের প্রান্তের কাছাকাছি রং সরায়; জটিল ব্যাকগ্রাউন্ডের জন্য AI Auto Remove ব্যবহার করুন।':'Manual mode: Pick Background Color চাপুন, তারপর ব্যাকগ্রাউন্ডে ট্যাপ করুন।';}
+    function armBgSample(){bgSampleArmed=true;document.getElementById('sampleBgBtn').classList.add('active');document.getElementById('imageEditHint').textContent='এখন ছবির ব্যাকগ্রাউন্ড অংশে ট্যাপ করুন।';}
+    function resetBgCanvas(){if(!imageEditOriginal)return;imageEditCtx.clearRect(0,0,imageEditCanvas.width,imageEditCanvas.height);imageEditCtx.drawImage(imageEditOriginal,0,0);bgSample=null;bgSamplePoint=null;const b=document.getElementById('applyBgCommit');if(b)b.remove();}
+    function bgPixelData(){const c=document.createElement('canvas');c.width=imageEditOriginal.width;c.height=imageEditOriginal.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(imageEditOriginal,0,0);return x.getImageData(0,0,c.width,c.height);}
+    function applyBgRemoval(){
+      if(!imageEditOriginal||!imageEditTarget)return;const w=imageEditOriginal.width,h=imageEditOriginal.height,id=bgPixelData(),d=id.data,tol=Number(document.getElementById('bgTolerance').value),tol2=tol*tol*3,seen=new Uint8Array(w*h),queue=new Int32Array(w*h);let head=0,tail=0;
+      const corners=[[0,0],[w-1,0],[0,h-1],[w-1,h-1],[Math.floor(w/2),0],[Math.floor(w/2),h-1],[0,Math.floor(h/2)],[w-1,Math.floor(h/2)]];
+      let samples=[];if(bgMode==='manual'){if(!bgSample)return showToast('আগে Pick Background Color দিয়ে রং নির্বাচন করুন');samples=[bgSample];}else{for(const [x,y] of corners){const i=(y*w+x)*4;samples.push([d[i],d[i+1],d[i+2]]);} }
+      const strength=Number(document.getElementById('bgEdgeStrength').value),limit=tol2*(bgMode==='auto'?Math.max(.45,strength/42):1);
+      const matches=(i)=>{for(const c of samples){const dr=d[i]-c[0],dg=d[i+1]-c[1],db=d[i+2]-c[2];if(dr*dr+dg*dg+db*db<=limit)return true;}return false;};
+      const seedAt=k=>{if(k<0||k>=w*h||seen[k])return;const i=k*4;if(d[i+3]&&matches(i)){seen[k]=1;queue[tail++]=k;}};
+      // Flood fill only from image edges. Manual mode also floods from the tapped point.
+      for(let x=0;x<w;x++){seedAt(x);seedAt((h-1)*w+x);}for(let y=0;y<h;y++){seedAt(y*w);seedAt(y*w+w-1);}if(bgMode==='manual'&&bgSamplePoint)seedAt(bgSamplePoint.y*w+bgSamplePoint.x);
+      while(head<tail){const k=queue[head++],x=k%w,y=(k/w)|0;d[k*4+3]=0;if(x)seedAt(k-1);if(x<w-1)seedAt(k+1);if(y)seedAt(k-w);if(y<h-1)seedAt(k+w);}
+      if(document.getElementById('bgSoftEdge').checked){const edge=new Uint8Array(w*h);for(let k=0;k<w*h;k++)if(seen[k]){const x=k%w,y=(k/w)|0;for(let yy=Math.max(0,y-1);yy<=Math.min(h-1,y+1);yy++)for(let xx=Math.max(0,x-1);xx<=Math.min(w-1,x+1);xx++)edge[yy*w+xx]=1;}for(let k=0;k<w*h;k++)if(edge[k]&&!seen[k]){const i=k*4;if(matches(i))d[i+3]=Math.min(d[i+3],110);}}
+      imageEditCtx.putImageData(id,0,0);document.getElementById('imageEditHint').textContent=`${bgMode==='auto'?'Auto':'Manual'} background removal preview তৈরি হয়েছে। ফলাফল ভালো হলে Apply & Save চাপুন, না হলে Reset করুন।`; 
+    }
+    let imglyBgModule=null;
+    async function runAiBackgroundRemoval(){
+      if(!imageEditOriginal||!imageEditTarget)return;const hint=document.getElementById('imageEditHint');hint.textContent='AI model load হচ্ছে। প্রথমবার প্রায় 40-80 MB ডাউনলোড হতে পারে; ইন্টারনেট প্রয়োজন।';
+      const btn=[...document.querySelectorAll('#bgTools button')].find(b=>b.textContent.includes('AI Auto'));if(btn){btn.disabled=true;btn.textContent='AI Processing…';}
+      try{
+        if(!imglyBgModule){const mod=await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm');imglyBgModule=mod.default||mod.removeBackground||mod;}
+        const blob=await new Promise((resolve,reject)=>imageEditOriginal.toBlob(b=>b?resolve(b):reject(new Error('Image conversion failed')),'image/png'));
+        const result=await imglyBgModule(blob,{model:'medium',output:{format:'image/png',quality:1},progress:(key,current,total)=>{hint.textContent=`AI model/processing: ${key} ${current}/${total}`;}});
+        const url=URL.createObjectURL(result),im=new Image();im.onload=()=>{imageEditCanvas.width=im.naturalWidth;imageEditCanvas.height=im.naturalHeight;imageEditCtx.clearRect(0,0,imageEditCanvas.width,imageEditCanvas.height);imageEditCtx.drawImage(im,0,0);URL.revokeObjectURL(url);hint.textContent='AI background removed. ফলাফল যাচাই করে Apply & Save চাপুন।';};im.onerror=()=>{URL.revokeObjectURL(url);throw new Error('AI result could not be opened');};im.src=url;
+      }catch(err){console.error(err);hint.textContent='AI remove চালু হয়নি: ইন্টারনেট/CDN বা ডিভাইস মেমোরি সমস্যা হতে পারে। Manual Color বা Edge Color ব্যবহার করুন।';showToast('AI background removal failed');}
+      finally{if(btn){btn.disabled=false;btn.textContent='AI Auto Remove';}}
+    }
+    function commitBgRemoval(){if(!imageEditTarget)return;imageEditTarget.img.src=imageEditCanvas.toDataURL('image/png');saveCurrentDoc(true);closeImageEditor();showToast('Transparent PNG saved');}
+    // Replace single-page composition with a true A4 merge, independent of theme.
+    function autoFitSinglePage(){
+      const pg=getCvPages()[0];if(!pg||!pg.classList.contains('single-combined'))return;
+      pg.style.zoom='';pg.style.height='297mm';pg.style.minHeight='297mm';pg.style.maxHeight='297mm';
+      const cols=[pg.querySelector('.sidebar'),pg.querySelector('.main')].filter(Boolean);
+      cols.forEach(el=>{el.style.zoom='';el.style.width='';el.style.height='100%';el.style.minHeight='0';el.style.display='flex';el.style.flexDirection='column';el.style.justifyContent='space-between';el.style.overflow='hidden';[...el.children].forEach(ch=>ch.style.flex='0 0 auto');});
+      requestAnimationFrame(()=>{
+        const target=pg.clientHeight||1122;
+        cols.forEach(el=>{const natural=el.scrollHeight; if(natural>target){const z=Math.max(.25,Math.min(1,target/natural));el.style.zoom=String(z);el.style.width=(100/z)+'%';if(z<.58)showToast('এক পাতায় সব লেখা রাখতে ফন্ট/লেআউট অনেক ছোট হয়েছে; কনটেন্ট কমালে পড়তে সুবিধা হবে');} });
+        // Keep all editable objects inside the A4 page bounds after layout/theme changes.
+        pg.querySelectorAll('.fx-item,.cv-canvas-object').forEach(o=>{o.style.maxWidth='100%';});
+      });
+    }
+    const oldMergePages=mergePagesIntoOne;
+    mergePagesIntoOne=function(){
+      if(root.querySelector('[data-merge-placeholder="yes"]'))unmergePages();
+      const pages=getCvPages();if(pages.length<2){pages[0]?.classList.add('single-combined');autoFitSinglePage();return;}
+      const first=pages[0];let idx=0;
+      pages.slice(1).forEach(pg=>{['.sidebar','.main'].forEach(sel=>{const src=pg.querySelector(sel),dst=first.querySelector(sel);if(!src||!dst)return;[...src.children].forEach(node=>{const key='cvmerge-'+(++idx),back=document.createElement('span');back.hidden=true;back.dataset.mergePlaceholder='yes';back.dataset.mergeKey=key;src.insertBefore(back,node);node.dataset.mergeKey=key;node.dataset.mergeOrigin='true';dst.appendChild(node);});});pg.dataset.mergedSource='true';pg.style.display='none';});
+      first.classList.add('single-combined');first.style.gridTemplateColumns='71mm 139mm';first.style.height='297mm';first.style.minHeight='297mm';first.style.maxHeight='297mm';
+      const side=first.querySelector('.sidebar'),main=first.querySelector('.main');if(side){side.style.gridColumn='1';side.style.gridRow='1';}if(main){main.style.gridColumn='2';main.style.gridRow='1';}
+      autoFitSinglePage();setTimeout(autoFitSinglePage,180);
+    };
+    const oldUnmergePages=unmergePages;
+    unmergePages=function(){oldUnmergePages();const p=getCvPages()[0];if(p){p.style.removeProperty('grid-template-columns');['.sidebar','.main'].forEach(sel=>{const el=p.querySelector(sel);if(el)['grid-column','grid-row','width','height','min-height','max-height','display','flex-direction','justify-content','overflow','zoom'].forEach(k=>el.style.removeProperty(k));[...el.children].forEach(ch=>ch.style.removeProperty('flex'));});}};
+    const oldSetPageMode=setPageMode;
+    setPageMode=function(mode){oldSetPageMode(mode);if(mode==='single'){autoFitSinglePage();setTimeout(autoFitSinglePage,250);} };
+    // In single mode, do not transfer sections to hidden pages. Keep section drags within current page bounds.
+    const oldAttachLayoutHandles=attachLayoutHandles;
+    attachLayoutHandles=function(){oldAttachLayoutHandles();root.querySelectorAll('.cv-canvas-object').forEach(makeCanvasObjectMovableOnce);};
+    const oldAddFxFinal=addFx;
+    addFx=function(src,ratio){const pg=document.body.classList.contains('single-page')?getCvPages()[0]:activePage();if(!pg)return;const w=110,h=Math.round(w/ratio),d=document.createElement('div');d.className='fx-item sel';d.contentEditable='false';d.dataset.ratio=ratio;d.style.cssText=`left:${Math.max(0,Math.min(pg.clientWidth-w,Math.round((pg.clientWidth-w)/2)))}px;top:${Math.max(0,Math.min(pg.clientHeight-h,80))}px;width:${w}px;height:${h}px`;d.innerHTML=`<img src="${src}" alt=""><span class="fx-x no-print">&times;</span><span class="fx-h no-print">&#8600;</span>`;pg.appendChild(d);selectFx(d);saveCurrentDoc(true);};
+    // Clamp image movement/resizing to its own page, including single-page A4.
+    root.addEventListener('pointermove',e=>{if(!fxMode||!fxSel)return;const pg=fxSel.closest('.page');if(!pg)return;const maxX=Math.max(0,pg.clientWidth-fxSel.offsetWidth),maxY=Math.max(0,pg.clientHeight-fxSel.offsetHeight);fxSel.style.left=Math.max(0,Math.min(maxX,parseFloat(fxSel.style.left)||0))+'px';fxSel.style.top=Math.max(0,Math.min(maxY,parseFloat(fxSel.style.top)||0))+'px';},true);
+    // Prevent canvas objects from escaping their page.
+    const oldMakeCanvasObjectMovable=makeCanvasObjectMovable;
+    let selectedCanvasObject=null;
+    function deleteSelectedCanvasObject(){if(!selectedCanvasObject||!root.contains(selectedCanvasObject))return showToast('আগে Shape/Chart select করুন');selectedCanvasObject.remove();selectedCanvasObject=null;saveCurrentDoc(true);showToast('Object deleted');}
+    makeCanvasObjectMovable=function(el){
+      if(el.dataset.boundedMoveReady==='1')return;el.dataset.boundedMoveReady='1';el.style.touchAction='none';
+      const rz=document.createElement('span');rz.className='cv-object-resize no-print';rz.textContent='↘';rz.title='Resize object';el.appendChild(rz);
+      el.addEventListener('pointerdown',e=>{if(e.target.closest('button,input,select,textarea'))return;selectedCanvasObject=el;root.querySelectorAll('.cv-object-selected').forEach(x=>x.classList.remove('cv-object-selected'));el.classList.add('cv-object-selected');const pg=el.closest('.page');if(!pg)return;const resize=e.target.closest('.cv-object-resize');if(e.target.isContentEditable&&!resize)return;el._boundedDrag={mode:resize?'resize':'move',x:e.clientX,y:e.clientY,l:parseFloat(el.style.left)||0,t:parseFloat(el.style.top)||0,w:el.offsetWidth,h:el.offsetHeight};el.setPointerCapture?.(e.pointerId);});
+      el.addEventListener('pointermove',e=>{const d=el._boundedDrag;if(!d)return;const pg=el.closest('.page');if(!pg)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;if(d.mode==='move'){const maxX=Math.max(0,pg.clientWidth-el.offsetWidth),maxY=Math.max(0,pg.clientHeight-el.offsetHeight);el.style.left=Math.max(0,Math.min(maxX,d.l+dx))+'px';el.style.top=Math.max(0,Math.min(maxY,d.t+dy))+'px';}else{el.style.width=Math.max(55,Math.min(pg.clientWidth-d.l,d.w+dx))+'px';el.style.height=Math.max(35,Math.min(pg.clientHeight-d.t,d.h+dy))+'px';}});
+      const done=()=>{if(el._boundedDrag){el._boundedDrag=null;saveCurrentDoc(true);}};el.addEventListener('pointerup',done);el.addEventListener('pointercancel',done);
+      el.addEventListener('dblclick',()=>{if(el.classList.contains('cv-shape')){const t=el.querySelector('.cv-shape-text');if(t){t.focus();const r=document.createRange();r.selectNodeContents(t);const q=window.getSelection();q.removeAllRanges();q.addRange(r);}}});
+    };
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&imageEditModal.classList.contains('open'))closeImageEditor();const a=document.activeElement;if(e.key==='Delete'&&selectedCanvasObject&&root.contains(selectedCanvasObject)&&!(a&&(a.isContentEditable||/INPUT|TEXTAREA|SELECT/.test(a.tagName))))deleteSelectedCanvasObject();});
+    window.addEventListener('resize',()=>{if(document.body.classList.contains('single-page'))autoFitSinglePage();});
+    // Reflow one-page layout after theme/template formatting changes.
+    const themeSetOriginal=setTheme;setTheme=function(cls){themeSetOriginal(cls);if(document.body.classList.contains('single-page')){requestAnimationFrame(autoFitSinglePage);setTimeout(autoFitSinglePage,160);}};
+    const formatSetOriginal=setFormat;setFormat=function(cls){formatSetOriginal(cls);if(document.body.classList.contains('single-page')){requestAnimationFrame(autoFitSinglePage);setTimeout(autoFitSinglePage,180);}};
+
+    // Select and freely move/resize individual editable text nodes with pointer controls.
+    let activeTextNode=null,textDrag=null;
+    function selectEditableText(el){if(activeTextNode&&activeTextNode!==el){activeTextNode.classList.remove('cv-text-selected');activeTextNode.querySelector(':scope > .cv-text-resize')?.remove();}activeTextNode=el;el.classList.add('cv-text-selected');if(!el.querySelector(':scope > .cv-text-resize')){const h=document.createElement('span');h.className='cv-text-resize no-print';h.contentEditable='false';h.textContent='↘';h.title='Drag to resize text';el.appendChild(h);}}
+    root.addEventListener('dblclick',e=>{const el=e.target.closest('.ed[contenteditable="true"]');if(el&&!e.target.closest('button')){selectEditableText(el);showToast('Text selected: drag to move, blue corner to resize');}});
+    root.addEventListener('pointerdown',e=>{const el=e.target.closest('.ed.cv-text-selected');if(!el)return;const handle=e.target.closest('.cv-text-resize');if(!handle&&e.target.closest('a,button,input,select,textarea'))return;const pg=el.closest('.page');if(!pg)return;textDrag={el,pg,mode:handle?'resize':'move',x:e.clientX,y:e.clientY,left:parseFloat(el.style.left)||0,top:parseFloat(el.style.top)||0,font:parseFloat(getComputedStyle(el).fontSize)||14,width:el.getBoundingClientRect().width};el.setPointerCapture?.(e.pointerId);e.preventDefault();});
+    root.addEventListener('pointermove',e=>{if(!textDrag)return;const d=textDrag,dx=e.clientX-d.x,dy=e.clientY-d.y,pr=d.pg.getBoundingClientRect(),er=d.el.getBoundingClientRect();if(d.mode==='move'){d.el.style.position='relative';d.el.style.left=(d.left+dx)+'px';d.el.style.top=(d.top+dy)+'px';}else{d.el.style.display='inline-block';d.el.style.fontSize=Math.max(7,Math.min(72,d.font+dy*.08))+'px';d.el.style.maxWidth=Math.max(35,Math.min(pr.width,d.width+dx))+'px';}});
+    ['pointerup','pointercancel'].forEach(ev=>root.addEventListener(ev,()=>{if(textDrag){saveCurrentDoc(true);textDrag=null;}}));
+    root.addEventListener('click',e=>{if(!e.target.closest('.ed.cv-text-selected')&&!e.target.closest('.cv-text-resize')&&activeTextNode){activeTextNode.classList.remove('cv-text-selected');activeTextNode.querySelector(':scope > .cv-text-resize')?.remove();activeTextNode=null;}});
+    (function init() {
+      syncRestoreBlankBtn();
+      const locked = localStorage.getItem(DEFAULT_CV_LOCK_KEY);
+      if (locked) {
+        try { restoreStateObject(JSON.parse(locked)); pushHistory(); return; } catch (e) {}
+      }
+      loadTemplate('amit_en');
+      setFreehandTool('pen');
+    })();
+    window.addEventListener('resize', initFreehandLayers);
+  </script>
+</body>
+</html>

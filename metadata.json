@@ -1,0 +1,6 @@
+{
+  "name": "CV Studio",
+  "description": "Free-form bilingual EN & BN CV designer with smart offline background removal, precision photo crop, drag-anywhere canvas layout, and true full-page single/multi-page PDF export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
